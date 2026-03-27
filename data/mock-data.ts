@@ -1,0 +1,76 @@
+﻿import { AppState } from "@/types/domain";
+import { generateId, hoursAgo } from "@/lib/utils";
+
+export const mockState: AppState = {
+  user: {
+    id: "user-me",
+    name: "Ava Rahman",
+    email: "ava@example.com",
+    avatar: "AR",
+    flag: "AU",
+    currency: "AUD",
+    themePreference: "system",
+    notificationsEnabled: true,
+  },
+  members: [
+    { id: "user-me", name: "Ava Rahman", email: "ava@example.com", avatar: "AR", flag: "AU", status: "active" },
+    { id: "member-mia", name: "Mia Chen", email: "mia@example.com", avatar: "MC", flag: "AU", status: "active" },
+    { id: "member-sam", name: "Sam Ortiz", email: "sam@example.com", avatar: "SO", flag: "US", status: "active" },
+    { id: "member-ari", name: "Ari Kabir", email: "ari@example.com", avatar: "AK", flag: "BD", status: "active" },
+    { id: "member-lena", name: "Lena Brooks", email: "lena@example.com", avatar: "LB", flag: "GB", status: "active" },
+    { id: "member-jules", name: "Jules Tan", email: "jules@example.com", avatar: "JT", flag: "SG", status: "invited" },
+  ],
+  groups: [
+    {
+      id: "group-home",
+      name: "Flat expenses",
+      description: "Rent, groceries, and shared bills",
+      emoji: "H",
+      memberIds: ["user-me", "member-mia", "member-ari"],
+      totalExpenses: 1840,
+      createdAt: hoursAgo(400),
+      lastActivityAt: hoursAgo(10),
+    },
+    {
+      id: "group-trip",
+      name: "Cox's Bazar trip",
+      description: "Flights, food, fuel, and beach plans",
+      emoji: "T",
+      memberIds: ["user-me", "member-sam", "member-lena", "member-jules"],
+      totalExpenses: 1260,
+      createdAt: hoursAgo(320),
+      lastActivityAt: hoursAgo(20),
+    },
+    {
+      id: "group-social",
+      name: "Weekend hangout",
+      description: "Brunches, coffee runs, and concert tickets",
+      emoji: "W",
+      memberIds: ["user-me", "member-mia", "member-sam", "member-lena"],
+      totalExpenses: 420,
+      createdAt: hoursAgo(180),
+      lastActivityAt: hoursAgo(36),
+    },
+  ],
+  expenses: [
+    { id: generateId("expense"), description: "Weekly groceries", amount: 112, currency: "AUD", category: "Groceries", paidBy: "user-me", participants: ["user-me", "member-mia", "member-ari"], splitMethod: "equal", splitDetails: {}, groupId: "group-home", date: hoursAgo(10), createdAt: hoursAgo(10) },
+    { id: generateId("expense"), description: "Internet bill", amount: 84, currency: "AUD", category: "Bills", paidBy: "member-mia", participants: ["user-me", "member-mia", "member-ari"], splitMethod: "equal", splitDetails: {}, groupId: "group-home", date: hoursAgo(18), createdAt: hoursAgo(18) },
+    { id: generateId("expense"), description: "Rent share", amount: 1500, currency: "AUD", category: "Rent", paidBy: "member-ari", participants: ["user-me", "member-mia", "member-ari"], splitMethod: "exact", splitDetails: { "user-me": 500, "member-mia": 500, "member-ari": 500 }, groupId: "group-home", date: hoursAgo(52), createdAt: hoursAgo(52) },
+    { id: generateId("expense"), description: "Fuel for the drive", amount: 68, currency: "AUD", category: "Transport", paidBy: "member-sam", participants: ["user-me", "member-sam", "member-lena"], splitMethod: "equal", splitDetails: {}, groupId: "group-trip", date: hoursAgo(28), createdAt: hoursAgo(28) },
+    { id: generateId("expense"), description: "Seafood dinner", amount: 148, currency: "AUD", category: "Dining", paidBy: "user-me", participants: ["user-me", "member-sam", "member-lena", "member-jules"], splitMethod: "equal", splitDetails: {}, groupId: "group-trip", date: hoursAgo(32), createdAt: hoursAgo(32) },
+    { id: generateId("expense"), description: "Beach hotel", amount: 240, currency: "USD", category: "Travel", paidBy: "member-lena", participants: ["user-me", "member-sam", "member-lena", "member-jules"], splitMethod: "percentage", splitDetails: { "user-me": 25, "member-sam": 25, "member-lena": 25, "member-jules": 25 }, groupId: "group-trip", date: hoursAgo(40), createdAt: hoursAgo(40) },
+    { id: generateId("expense"), description: "Brunch for four", amount: 96, currency: "AUD", category: "Dining", paidBy: "member-mia", participants: ["user-me", "member-mia", "member-sam", "member-lena"], splitMethod: "equal", splitDetails: {}, groupId: "group-social", date: hoursAgo(36), createdAt: hoursAgo(36) },
+    { id: generateId("expense"), description: "Coffee run", amount: 1400, currency: "BDT", category: "Coffee", paidBy: "user-me", participants: ["user-me", "member-sam"], splitMethod: "equal", splitDetails: {}, groupId: "group-social", date: hoursAgo(62), createdAt: hoursAgo(62) },
+    { id: generateId("expense"), description: "Concert tickets", amount: 210, currency: "AUD", category: "Fun", paidBy: "member-lena", participants: ["user-me", "member-mia", "member-lena"], splitMethod: "exact", splitDetails: { "user-me": 70, "member-mia": 70, "member-lena": 70 }, groupId: "group-social", date: hoursAgo(80), createdAt: hoursAgo(80) },
+    { id: generateId("expense"), description: "Shopping essentials", amount: 58, currency: "AUD", category: "Shopping", paidBy: "member-ari", participants: ["user-me", "member-ari"], splitMethod: "equal", splitDetails: {}, groupId: "group-home", date: hoursAgo(90), createdAt: hoursAgo(90) },
+  ],
+  settlements: [
+    { id: generateId("settlement"), groupId: "group-trip", fromMemberId: "member-sam", toMemberId: "user-me", amount: 26, date: hoursAgo(14), status: "completed" },
+    { id: generateId("settlement"), groupId: "group-social", fromMemberId: "user-me", toMemberId: "member-lena", amount: 18, date: hoursAgo(48), status: "pending" },
+  ],
+  invites: [
+    { id: generateId("invite"), groupId: "group-trip", groupName: "Cox's Bazar trip", name: "Jules Tan", email: "jules@example.com", message: "Join our trip workspace so the beach costs stay simple.", createdAt: hoursAgo(8) },
+  ],
+  personalPeople: [],
+  personalDebts: [],
+};

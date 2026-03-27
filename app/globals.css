@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffafc;
+  --foreground: #1f1724;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-foreground: #1f1724;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-elevated: rgba(255, 241, 246, 0.92);
+  --primary: #d55e88;
+  --primary-foreground: #fff8fb;
+  --secondary: rgba(255, 232, 240, 0.84);
+  --secondary-foreground: #5c3450;
+  --muted: rgba(255, 244, 247, 0.9);
+  --muted-foreground: #7b6675;
+  --accent: rgba(255, 224, 234, 0.92);
+  --border: rgba(220, 194, 206, 0.48);
+  --input: rgba(220, 194, 206, 0.62);
+  --ring: rgba(213, 94, 136, 0.36);
+  --success: #17956b;
+  --danger: #d85674;
+  --hero-gradient: linear-gradient(135deg, rgba(255, 214, 226, 0.95), rgba(255, 246, 249, 0.96));
+  --card-shadow: 0 20px 50px rgba(184, 140, 158, 0.12);
+}
+
+.dark {
+  --background: #141117;
+  --foreground: #f7edf2;
+  --card: rgba(28, 22, 31, 0.92);
+  --card-foreground: #f7edf2;
+  --surface: rgba(28, 22, 31, 0.8);
+  --surface-elevated: rgba(39, 29, 41, 0.92);
+  --primary: #ec8bb0;
+  --primary-foreground: #1f1724;
+  --secondary: rgba(63, 46, 63, 0.78);
+  --secondary-foreground: #f9eaf0;
+  --muted: rgba(33, 26, 35, 0.88);
+  --muted-foreground: #aa93a5;
+  --accent: rgba(74, 52, 70, 0.94);
+  --border: rgba(114, 86, 107, 0.42);
+  --input: rgba(114, 86, 107, 0.62);
+  --ring: rgba(236, 139, 176, 0.34);
+  --success: #4fd1a5;
+  --danger: #ff7d9b;
+  --hero-gradient: linear-gradient(135deg, rgba(83, 53, 74, 0.95), rgba(33, 25, 36, 0.94));
+  --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 216, 227, 0.58), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255, 230, 238, 0.68), transparent 28%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(113, 73, 101, 0.36), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(82, 53, 76, 0.34), transparent 28%),
+    var(--background);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 24%, white);
+}
