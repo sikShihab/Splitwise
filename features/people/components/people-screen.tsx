@@ -87,6 +87,7 @@ export function PeopleScreen({
             <div className="space-y-3">
               <Input value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} placeholder="friend@example.com" type="email" />
               <Button
+                disabled={Boolean(currentGroupId) && !inviteEmail.trim()}
                 onClick={async () => {
                   if (!currentGroupId) {
                     onOpenGroups();
@@ -113,7 +114,7 @@ export function PeopleScreen({
                   <p className="font-medium">{invite.email}</p>
                   <p className="mt-1 text-xs opacity-80">Pending for {invite.groupName ?? "group"}</p>
                 </div>
-              )) : <EmptyState title="No sent invites yet" description="Invite real people by email and they can join the group from their own account." />}
+              )) : <EmptyState title="No sent invites yet" description="Invite real people by email and they can join the group from their own account." action={!currentGroupId ? <Button variant="outline" onClick={onOpenGroups}>Create a group first</Button> : undefined} /> }
             </div>
           </CardContent>
         </Card>
@@ -151,6 +152,7 @@ export function PeopleScreen({
               <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Optional note" />
               <div className="flex flex-wrap gap-3">
                 <Button
+                  disabled={!personName.trim() || !amount.trim()}
                   onClick={async () => {
                     if (!personName.trim() || !amount.trim()) {
                       return;
@@ -171,6 +173,7 @@ export function PeopleScreen({
                 </Button>
                 <Button
                   variant="outline"
+                  disabled={!personName.trim()}
                   onClick={async () => {
                     if (!personName.trim()) {
                       return;
@@ -248,4 +251,5 @@ export function PeopleScreen({
     </div>
   );
 }
+
 

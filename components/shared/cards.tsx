@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Mail, ReceiptText, Users2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -159,7 +159,7 @@ export function SectionHeader({ title, subtitle, action }: { title: string; subt
   );
 }
 
-export function EmptyState({ title, description }: { title: string; description: string }) {
+export function EmptyState({ title, description, action }: { title: string; description: string; action?: import("react").ReactNode }) {
   return (
     <Card className="border-dashed">
       <CardContent className="grid min-h-[180px] place-items-center gap-3 p-8 text-center">
@@ -168,6 +168,7 @@ export function EmptyState({ title, description }: { title: string; description:
           <p className="text-base font-medium text-[color:var(--foreground)]">{title}</p>
           <p className="mt-1 max-w-sm text-sm text-[color:var(--muted-foreground)]">{description}</p>
         </div>
+        {action ? <div className="pt-1">{action}</div> : null}
       </CardContent>
     </Card>
   );

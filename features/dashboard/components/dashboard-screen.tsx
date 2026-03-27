@@ -14,6 +14,7 @@ export function DashboardScreen({
   onOpenSettlements,
   onOpenGroup,
   onOpenActivity,
+  onOpenGroups,
 }: {
   balance: number;
   currency: CurrencyCode;
@@ -25,6 +26,7 @@ export function DashboardScreen({
   onOpenSettlements: () => void;
   onOpenGroup: (groupId: string) => void;
   onOpenActivity: () => void;
+  onOpenGroups: () => void;
 }) {
   return (
     <div className="space-y-5">
@@ -39,14 +41,14 @@ export function DashboardScreen({
       <section className="space-y-4">
         <SectionHeader title="Recent activity" subtitle="The latest changes that matter" action={<Button variant="ghost" size="sm" onClick={onOpenActivity}>View all</Button>} />
         <div className="space-y-3">
-          {activity.length ? activity.slice(0, 4).map((item) => <ActivityCard key={item.id} item={item} currency={currency} />) : <EmptyState title="No recent activity yet" description="Your latest expenses and settlements will appear here." />}
+          {activity.length ? activity.slice(0, 4).map((item) => <ActivityCard key={item.id} item={item} currency={currency} />) : <EmptyState title="No recent activity yet" description="Your latest expenses and settlements will appear here." action={<Button variant="outline" onClick={onOpenExpense}>Add your first expense</Button>} />}
         </div>
       </section>
 
       <section className="space-y-4">
         <SectionHeader title="Groups" subtitle="Open the context you care about most" />
         <div className="space-y-3">
-          {groups.length ? groups.map((group) => <GroupCard key={group.group.id} summary={group} currency={currency} onOpen={() => onOpenGroup(group.group.id)} />) : <EmptyState title="No groups yet" description="Create your first group to start splitting beautifully." />}
+          {groups.length ? groups.map((group) => <GroupCard key={group.group.id} summary={group} currency={currency} onOpen={() => onOpenGroup(group.group.id)} />) : <EmptyState title="No groups yet" description="Create your first group to start splitting beautifully." action={<Button onClick={onOpenGroups}>Open groups</Button>} />}
         </div>
       </section>
     </div>

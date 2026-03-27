@@ -1,17 +1,17 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--background)] disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--background)] disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-[color:var(--primary)] text-[color:var(--primary-foreground)] shadow-[0_14px_30px_rgba(213,94,136,0.24)] hover:translate-y-[-1px] hover:brightness-105",
-        secondary: "bg-[color:var(--secondary)] text-[color:var(--secondary-foreground)] hover:bg-[color:var(--accent)]",
-        ghost: "bg-transparent text-[color:var(--foreground)] hover:bg-[color:var(--accent)]",
-        outline: "border border-[color:var(--border)] bg-[color:var(--card)] text-[color:var(--foreground)] hover:border-[color:var(--primary)]",
+        default: "bg-[color:var(--primary)] text-[color:var(--primary-foreground)] shadow-[0_14px_30px_rgba(213,94,136,0.24)] enabled:hover:translate-y-[-1px] enabled:hover:brightness-105",
+        secondary: "bg-[color:var(--secondary)] text-[color:var(--secondary-foreground)] enabled:hover:bg-[color:var(--accent)]",
+        ghost: "bg-transparent text-[color:var(--foreground)] enabled:hover:bg-[color:var(--accent)]",
+        outline: "border border-[color:var(--border)] bg-[color:var(--card)] text-[color:var(--foreground)] enabled:hover:border-[color:var(--primary)]",
       },
       size: {
         default: "h-11 px-5",

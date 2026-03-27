@@ -103,3 +103,9 @@
 {"timestamp":"01:34:15.517","source":"Browser","level":"ERROR","message":"`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.\n\nIf you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.\n\nFor more information, see https://radix-ui.com/primitives/docs/components/dialog \"\""}
 {"timestamp":"01:34:15.518","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mWarning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.\\u001b[39m\""}
 {"timestamp":"01:34:15.519","source":"Browser","level":"WARN","message":"\u001b[33mWarning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.\u001b[39m"}
+{"timestamp":"01:37:47.813","source":"Server","level":"LOG","message":"✓ Compiled in 250ms"}
+{"timestamp":"01:38:33.573","source":"Server","level":"LOG","message":"✓ Compiled in 121ms"}
+{"timestamp":"01:38:47.723","source":"Server","level":"LOG","message":"✓ Compiled in 66ms"}
+{"timestamp":"01:39:05.835","source":"Server","level":"LOG","message":"✓ Compiled in 99ms"}
+{"timestamp":"01:39:15.319","source":"Server","level":"LOG","message":"✓ Compiled in 88ms"}
+{"timestamp":"01:39:21.580","source":"Server","level":"LOG","message":"✓ Compiled in 106ms"}

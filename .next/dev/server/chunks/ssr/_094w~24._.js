@@ -83,13 +83,13 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 ;
 ;
-const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cva"])("inline-flex items-center justify-center rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--background)] disabled:pointer-events-none disabled:opacity-50", {
+const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cva"])("inline-flex items-center justify-center rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--background)] disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50", {
     variants: {
         variant: {
-            default: "bg-[color:var(--primary)] text-[color:var(--primary-foreground)] shadow-[0_14px_30px_rgba(213,94,136,0.24)] hover:translate-y-[-1px] hover:brightness-105",
-            secondary: "bg-[color:var(--secondary)] text-[color:var(--secondary-foreground)] hover:bg-[color:var(--accent)]",
-            ghost: "bg-transparent text-[color:var(--foreground)] hover:bg-[color:var(--accent)]",
-            outline: "border border-[color:var(--border)] bg-[color:var(--card)] text-[color:var(--foreground)] hover:border-[color:var(--primary)]"
+            default: "bg-[color:var(--primary)] text-[color:var(--primary-foreground)] shadow-[0_14px_30px_rgba(213,94,136,0.24)] enabled:hover:translate-y-[-1px] enabled:hover:brightness-105",
+            secondary: "bg-[color:var(--secondary)] text-[color:var(--secondary-foreground)] enabled:hover:bg-[color:var(--accent)]",
+            ghost: "bg-transparent text-[color:var(--foreground)] enabled:hover:bg-[color:var(--accent)]",
+            outline: "border border-[color:var(--border)] bg-[color:var(--card)] text-[color:var(--foreground)] enabled:hover:border-[color:var(--primary)]"
         },
         size: {
             default: "h-11 px-5",
@@ -1721,7 +1721,7 @@ function SectionHeader({ title, subtitle, action }) {
         columnNumber: 5
     }, this);
 }
-function EmptyState({ title, description }) {
+function EmptyState({ title, description, action }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
         className: "border-dashed",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -1758,7 +1758,15 @@ function EmptyState({ title, description }) {
                     fileName: "[project]/components/shared/cards.tsx",
                     lineNumber: 167,
                     columnNumber: 9
-                }, this)
+                }, this),
+                action ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "pt-1",
+                    children: action
+                }, void 0, false, {
+                    fileName: "[project]/components/shared/cards.tsx",
+                    lineNumber: 171,
+                    columnNumber: 19
+                }, this) : null
             ]
         }, void 0, true, {
             fileName: "[project]/components/shared/cards.tsx",
@@ -1779,7 +1787,7 @@ function LoadingSkeleton() {
                 className: "h-40 animate-pulse rounded-[28px] bg-[color:var(--secondary)]"
             }, void 0, false, {
                 fileName: "[project]/components/shared/cards.tsx",
-                lineNumber: 179,
+                lineNumber: 180,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1790,12 +1798,12 @@ function LoadingSkeleton() {
                         className: "h-28 animate-pulse rounded-[28px] bg-[color:var(--secondary)]"
                     }, index, false, {
                         fileName: "[project]/components/shared/cards.tsx",
-                        lineNumber: 182,
+                        lineNumber: 183,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/components/shared/cards.tsx",
-                lineNumber: 180,
+                lineNumber: 181,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1806,18 +1814,18 @@ function LoadingSkeleton() {
                         className: "h-24 animate-pulse rounded-[28px] bg-[color:var(--secondary)]"
                     }, index, false, {
                         fileName: "[project]/components/shared/cards.tsx",
-                        lineNumber: 187,
+                        lineNumber: 188,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/components/shared/cards.tsx",
-                lineNumber: 185,
+                lineNumber: 186,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/shared/cards.tsx",
-        lineNumber: 178,
+        lineNumber: 179,
         columnNumber: 5
     }, this);
 }
@@ -1831,20 +1839,20 @@ function AmountBadge({ amount, currency }) {
                 className: "mr-1 inline h-4 w-4"
             }, void 0, false, {
                 fileName: "[project]/components/shared/cards.tsx",
-                lineNumber: 199,
+                lineNumber: 200,
                 columnNumber: 19
             }, this) : negative ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$down$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowDownRight$3e$__["ArrowDownRight"], {
                 className: "mr-1 inline h-4 w-4"
             }, void 0, false, {
                 fileName: "[project]/components/shared/cards.tsx",
-                lineNumber: 199,
+                lineNumber: 200,
                 columnNumber: 81
             }, this) : null,
             positive || negative ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatCurrency"])(Math.abs(amount), currency) : "Settled"
         ]
     }, void 0, true, {
         fileName: "[project]/components/shared/cards.tsx",
-        lineNumber: 198,
+        lineNumber: 199,
         columnNumber: 5
     }, this);
 }
@@ -1864,7 +1872,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 ;
 ;
-function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, groups, activity, onOpenExpense, onOpenSettlements, onOpenGroup, onOpenActivity }) {
+function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, groups, activity, onOpenExpense, onOpenSettlements, onOpenGroup, onOpenActivity, onOpenGroups }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "space-y-5",
         children: [
@@ -1875,7 +1883,7 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                 onSettleUp: onOpenSettlements
             }, void 0, false, {
                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                lineNumber: 31,
+                lineNumber: 33,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1887,7 +1895,7 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                         helper: "Shared spending this month"
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 34,
+                        lineNumber: 36,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuickStatCard"], {
@@ -1896,7 +1904,7 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                         helper: "Across every active group"
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 35,
+                        lineNumber: 37,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuickStatCard"], {
@@ -1905,13 +1913,13 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                         helper: "Fast access from one screen"
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 36,
+                        lineNumber: 38,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                lineNumber: 33,
+                lineNumber: 35,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1927,12 +1935,12 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                             children: "View all"
                         }, void 0, false, {
                             fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                            lineNumber: 40,
+                            lineNumber: 42,
                             columnNumber: 98
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 40,
+                        lineNumber: 42,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1942,25 +1950,34 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                                 currency: currency
                             }, item.id, false, {
                                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                                lineNumber: 42,
+                                lineNumber: 44,
                                 columnNumber: 65
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                             title: "No recent activity yet",
-                            description: "Your latest expenses and settlements will appear here."
+                            description: "Your latest expenses and settlements will appear here.",
+                            action: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                variant: "outline",
+                                onClick: onOpenExpense,
+                                children: "Add your first expense"
+                            }, void 0, false, {
+                                fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
+                                lineNumber: 44,
+                                columnNumber: 251
+                            }, this)
                         }, void 0, false, {
                             fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                            lineNumber: 42,
+                            lineNumber: 44,
                             columnNumber: 131
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 41,
+                        lineNumber: 43,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                lineNumber: 39,
+                lineNumber: 41,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1971,7 +1988,7 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                         subtitle: "Open the context you care about most"
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 47,
+                        lineNumber: 49,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1982,31 +1999,39 @@ function DashboardScreen({ balance, currency, monthlySpend, totalExpenses, group
                                 onOpen: ()=>onOpenGroup(group.group.id)
                             }, group.group.id, false, {
                                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                                lineNumber: 49,
+                                lineNumber: 51,
                                 columnNumber: 50
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                             title: "No groups yet",
-                            description: "Create your first group to start splitting beautifully."
+                            description: "Create your first group to start splitting beautifully.",
+                            action: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                onClick: onOpenGroups,
+                                children: "Open groups"
+                            }, void 0, false, {
+                                fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
+                                lineNumber: 51,
+                                columnNumber: 279
+                            }, this)
                         }, void 0, false, {
                             fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                            lineNumber: 49,
+                            lineNumber: 51,
                             columnNumber: 167
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                        lineNumber: 48,
+                        lineNumber: 50,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-                lineNumber: 46,
+                lineNumber: 48,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/features/dashboard/components/dashboard-screen.tsx",
-        lineNumber: 30,
+        lineNumber: 32,
         columnNumber: 5
     }, this);
 }
@@ -2450,7 +2475,16 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                     lineNumber: 54,
                                     columnNumber: 13
                                 }, this),
+                                !groupName.trim() ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm text-[color:var(--muted-foreground)]",
+                                    children: "Add a group name to enable the button."
+                                }, void 0, false, {
+                                    fileName: "[project]/features/groups/components/groups-screen.tsx",
+                                    lineNumber: 55,
+                                    columnNumber: 34
+                                }, this) : null,
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                    disabled: !groupName.trim(),
                                     onClick: ()=>{
                                         if (!groupName.trim()) {
                                             return;
@@ -2467,7 +2501,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                     children: "Create group"
                                 }, void 0, false, {
                                     fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                    lineNumber: 55,
+                                    lineNumber: 56,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -2489,19 +2523,19 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                 onOpen: ()=>onSelectGroup(group.group.id)
                             }, group.group.id, false, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 76,
+                                lineNumber: 78,
                                 columnNumber: 50
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                             title: "No groups yet. Create your first group.",
                             description: "Groups keep people, expenses, and settlements organized from the start."
                         }, void 0, false, {
                             fileName: "[project]/features/groups/components/groups-screen.tsx",
-                            lineNumber: 76,
+                            lineNumber: 78,
                             columnNumber: 169
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                        lineNumber: 75,
+                        lineNumber: 77,
                         columnNumber: 9
                     }, this)
                 ]
@@ -2527,7 +2561,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                                 children: selectedSummary.group.emoji
                                             }, void 0, false, {
                                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                                lineNumber: 85,
+                                                lineNumber: 87,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2537,7 +2571,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                                         children: selectedSummary.group.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                                        lineNumber: 87,
+                                                        lineNumber: 89,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2545,32 +2579,32 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                                         children: selectedSummary.group.description
                                                     }, void 0, false, {
                                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                                        lineNumber: 88,
+                                                        lineNumber: 90,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                                lineNumber: 86,
+                                                lineNumber: 88,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 84,
+                                        lineNumber: 86,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$selectors$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AvatarStack"], {
                                         members: selectedMembers
                                     }, void 0, false, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 91,
+                                        lineNumber: 93,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 83,
+                                lineNumber: 85,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2583,7 +2617,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 94,
+                                        lineNumber: 96,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2593,19 +2627,19 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 95,
+                                        lineNumber: 97,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 93,
+                                lineNumber: 95,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                        lineNumber: 82,
+                        lineNumber: 84,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2619,7 +2653,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                         subtitle: "Plain-language debt summaries"
                                     }, void 0, false, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 101,
+                                        lineNumber: 103,
                                         columnNumber: 15
                                     }, this),
                                     groupRelationships.length ? groupRelationships.map((relationship)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MemberCard"], {
@@ -2627,20 +2661,20 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                             currency: currency
                                         }, relationship.member.id, false, {
                                             fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                            lineNumber: 102,
+                                            lineNumber: 104,
                                             columnNumber: 85
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                                         title: "All settled",
                                         description: "No outstanding balances in this group yet."
                                     }, void 0, false, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 102,
+                                        lineNumber: 104,
                                         columnNumber: 180
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 100,
+                                lineNumber: 102,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2651,7 +2685,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                         subtitle: "The simplest payment path"
                                     }, void 0, false, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 105,
+                                        lineNumber: 107,
                                         columnNumber: 15
                                     }, this),
                                     groupSettlements.length ? groupSettlements.map((settlement)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SettlementCard"], {
@@ -2660,26 +2694,26 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                             currency: currency
                                         }, settlement.id, false, {
                                             fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                            lineNumber: 106,
+                                            lineNumber: 108,
                                             columnNumber: 79
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                                         title: "Nothing pending",
                                         description: "Everything in this group is already balanced."
                                     }, void 0, false, {
                                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                        lineNumber: 106,
+                                        lineNumber: 108,
                                         columnNumber: 189
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 104,
+                                lineNumber: 106,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                        lineNumber: 99,
+                        lineNumber: 101,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2690,7 +2724,7 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                 subtitle: "Recent items inside this group"
                             }, void 0, false, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 111,
+                                lineNumber: 113,
                                 columnNumber: 13
                             }, this),
                             groupActivity.length ? groupActivity.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ActivityCard"], {
@@ -2698,26 +2732,26 @@ function GroupsScreen({ currency, groups, selectedGroupId, members, groupRelatio
                                     currency: currency
                                 }, item.id, false, {
                                     fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                    lineNumber: 112,
+                                    lineNumber: 114,
                                     columnNumber: 65
                                 }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                                 title: "No activity yet",
                                 description: "Add the first shared cost and this group history will start here."
                             }, void 0, false, {
                                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                                lineNumber: 112,
+                                lineNumber: 114,
                                 columnNumber: 131
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/features/groups/components/groups-screen.tsx",
-                        lineNumber: 110,
+                        lineNumber: 112,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/groups/components/groups-screen.tsx",
-                lineNumber: 81,
+                lineNumber: 83,
                 columnNumber: 9
             }, this) : null
         ]
@@ -2884,6 +2918,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                            disabled: Boolean(currentGroupId) && !inviteEmail.trim(),
                                             onClick: async ()=>{
                                                 if (!currentGroupId) {
                                                     onOpenGroups();
@@ -2910,7 +2945,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: "Create or open a group first to invite people."
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 108,
+                                            lineNumber: 109,
                                             columnNumber: 34
                                         }, this) : null
                                     ]
@@ -2929,7 +2964,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: invite.email
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 113,
+                                                    lineNumber: 114,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2940,25 +2975,34 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 114,
+                                                    lineNumber: 115,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, invite.id, true, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 112,
+                                            lineNumber: 113,
                                             columnNumber: 17
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                                         title: "No sent invites yet",
-                                        description: "Invite real people by email and they can join the group from their own account."
+                                        description: "Invite real people by email and they can join the group from their own account.",
+                                        action: !currentGroupId ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                            variant: "outline",
+                                            onClick: onOpenGroups,
+                                            children: "Create a group first"
+                                        }, void 0, false, {
+                                            fileName: "[project]/features/people/components/people-screen.tsx",
+                                            lineNumber: 117,
+                                            columnNumber: 180
+                                        }, this) : undefined
                                     }, void 0, false, {
                                         fileName: "[project]/features/people/components/people-screen.tsx",
-                                        lineNumber: 116,
+                                        lineNumber: 117,
                                         columnNumber: 20
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 110,
+                                    lineNumber: 111,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -2981,7 +3025,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                     subtitle: "Accept a real shared group invitation"
                                 }, void 0, false, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 123,
+                                    lineNumber: 124,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2996,7 +3040,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                             children: invite.groupName ?? "Shared group invite"
                                                         }, void 0, false, {
                                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                                            lineNumber: 128,
+                                                            lineNumber: 129,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3007,13 +3051,13 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                                            lineNumber: 129,
+                                                            lineNumber: 130,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 127,
+                                                    lineNumber: 128,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3022,36 +3066,36 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: "Join"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 131,
+                                                    lineNumber: 132,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, invite.id, true, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 126,
+                                            lineNumber: 127,
                                             columnNumber: 17
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                                         title: "No pending invites",
                                         description: "If someone invites you into a group, it will appear here instantly."
                                     }, void 0, false, {
                                         fileName: "[project]/features/people/components/people-screen.tsx",
-                                        lineNumber: 133,
+                                        lineNumber: 134,
                                         columnNumber: 20
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 124,
+                                    lineNumber: 125,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/features/people/components/people-screen.tsx",
-                            lineNumber: 122,
+                            lineNumber: 123,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 121,
+                        lineNumber: 122,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -3063,7 +3107,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                     subtitle: "Save a local reminder without needing an email invite"
                                 }, void 0, false, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 140,
+                                    lineNumber: 141,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3076,7 +3120,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             placeholder: "Person name"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 142,
+                                            lineNumber: 143,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("datalist", {
@@ -3085,12 +3129,12 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     value: person.name
                                                 }, person.id, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 144,
+                                                    lineNumber: 145,
                                                     columnNumber: 49
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 143,
+                                            lineNumber: 144,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -3103,7 +3147,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: "I owe them"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 147,
+                                                    lineNumber: 148,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3111,13 +3155,13 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: "They owe me"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 148,
+                                                    lineNumber: 149,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 146,
+                                            lineNumber: 147,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -3129,7 +3173,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             step: "0.01"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 150,
+                                            lineNumber: 151,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -3138,13 +3182,14 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             placeholder: "Optional note"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 151,
+                                            lineNumber: 152,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex flex-wrap gap-3",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                                    disabled: !personName.trim() || !amount.trim(),
                                                     onClick: async ()=>{
                                                         if (!personName.trim() || !amount.trim()) {
                                                             return;
@@ -3163,11 +3208,12 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: "Save reminder"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 153,
+                                                    lineNumber: 154,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                                                     variant: "outline",
+                                                    disabled: !personName.trim(),
                                                     onClick: async ()=>{
                                                         if (!personName.trim()) {
                                                             return;
@@ -3178,30 +3224,30 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: "Save name only"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 172,
+                                                    lineNumber: 174,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 152,
+                                            lineNumber: 153,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 141,
+                                    lineNumber: 142,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/features/people/components/people-screen.tsx",
-                            lineNumber: 139,
+                            lineNumber: 140,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 138,
+                        lineNumber: 139,
                         columnNumber: 9
                     }, this)
                 ]
@@ -3218,7 +3264,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                         subtitle: "Every saved personal debt stays here until you settle it"
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 191,
+                        lineNumber: 194,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3237,7 +3283,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: label
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 203,
+                                                    lineNumber: 206,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3245,7 +3291,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     children: debt.note || "No note added"
                                                 }, void 0, false, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 204,
+                                                    lineNumber: 207,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3256,13 +3302,13 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                                    lineNumber: 205,
+                                                    lineNumber: 208,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 202,
+                                            lineNumber: 205,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3271,18 +3317,18 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: "Settle"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 207,
+                                            lineNumber: 210,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 201,
+                                    lineNumber: 204,
                                     columnNumber: 17
                                 }, this)
                             }, debt.id, false, {
                                 fileName: "[project]/features/people/components/people-screen.tsx",
-                                lineNumber: 200,
+                                lineNumber: 203,
                                 columnNumber: 15
                             }, this);
                         }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
@@ -3290,18 +3336,18 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                             description: "Personal reminders you save here will stay visible until you mark them as settled."
                         }, void 0, false, {
                             fileName: "[project]/features/people/components/people-screen.tsx",
-                            lineNumber: 211,
+                            lineNumber: 214,
                             columnNumber: 16
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 192,
+                        lineNumber: 195,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/people/components/people-screen.tsx",
-                lineNumber: 190,
+                lineNumber: 193,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -3312,7 +3358,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                         subtitle: "Names you have stored locally for quick reminders"
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 216,
+                        lineNumber: 219,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3326,7 +3372,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: person.name.split(" ").map((part)=>part[0]).join("").slice(0, 2).toUpperCase() || "P"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 221,
+                                            lineNumber: 224,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3334,7 +3380,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: person.name
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 224,
+                                            lineNumber: 227,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3342,36 +3388,36 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: "Saved locally on this device"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 225,
+                                            lineNumber: 228,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 220,
+                                    lineNumber: 223,
                                     columnNumber: 15
                                 }, this)
                             }, person.id, false, {
                                 fileName: "[project]/features/people/components/people-screen.tsx",
-                                lineNumber: 219,
+                                lineNumber: 222,
                                 columnNumber: 13
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                             title: "No saved names yet",
                             description: "Use the tracker above to save someone by name, even before you add an amount."
                         }, void 0, false, {
                             fileName: "[project]/features/people/components/people-screen.tsx",
-                            lineNumber: 228,
+                            lineNumber: 231,
                             columnNumber: 16
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 217,
+                        lineNumber: 220,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/people/components/people-screen.tsx",
-                lineNumber: 215,
+                lineNumber: 218,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -3382,7 +3428,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                         subtitle: "The real people you share groups with"
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 233,
+                        lineNumber: 236,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3399,12 +3445,12 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                                 className: "h-full w-full object-cover"
                                             }, void 0, false, {
                                                 fileName: "[project]/features/people/components/people-screen.tsx",
-                                                lineNumber: 239,
+                                                lineNumber: 242,
                                                 columnNumber: 39
                                             }, this) : member.avatar
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 238,
+                                            lineNumber: 241,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3412,7 +3458,7 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: member.name
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 241,
+                                            lineNumber: 244,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3420,36 +3466,36 @@ function PeopleScreen({ currency, currentUserId, currentUserEmail, currentGroupI
                                             children: member.email || "No email yet"
                                         }, void 0, false, {
                                             fileName: "[project]/features/people/components/people-screen.tsx",
-                                            lineNumber: 242,
+                                            lineNumber: 245,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/features/people/components/people-screen.tsx",
-                                    lineNumber: 237,
+                                    lineNumber: 240,
                                     columnNumber: 15
                                 }, this)
                             }, member.id, false, {
                                 fileName: "[project]/features/people/components/people-screen.tsx",
-                                lineNumber: 236,
+                                lineNumber: 239,
                                 columnNumber: 13
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$cards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EmptyState"], {
                             title: "Only you are here so far",
                             description: "Invite someone into a group and they will appear here as a real member."
                         }, void 0, false, {
                             fileName: "[project]/features/people/components/people-screen.tsx",
-                            lineNumber: 245,
+                            lineNumber: 248,
                             columnNumber: 16
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/features/people/components/people-screen.tsx",
-                        lineNumber: 234,
+                        lineNumber: 237,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/features/people/components/people-screen.tsx",
-                lineNumber: 232,
+                lineNumber: 235,
                 columnNumber: 7
             }, this)
         ]
@@ -6677,7 +6723,8 @@ function ClientApp() {
                                     setSelectedGroupId(groupId);
                                     setActiveTab("groups");
                                 },
-                                onOpenActivity: ()=>setActiveTab("activity")
+                                onOpenActivity: ()=>setActiveTab("activity"),
+                                onOpenGroups: ()=>setActiveTab("groups")
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
                                 lineNumber: 213,
@@ -6688,7 +6735,7 @@ function ClientApp() {
                                 currency: state.user.currency
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
-                                lineNumber: 230,
+                                lineNumber: 231,
                                 columnNumber: 41
                             }, this) : null,
                             activeTab === "groups" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$features$2f$groups$2f$components$2f$groups$2d$screen$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["GroupsScreen"], {
@@ -6709,7 +6756,7 @@ function ClientApp() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
-                                lineNumber: 233,
+                                lineNumber: 234,
                                 columnNumber: 15
                             }, this) : null,
                             activeTab === "people" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$features$2f$people$2f$components$2f$people$2d$screen$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PeopleScreen"], {
@@ -6746,7 +6793,7 @@ function ClientApp() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
-                                lineNumber: 253,
+                                lineNumber: 254,
                                 columnNumber: 15
                             }, this) : null,
                             activeTab === "settings" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$features$2f$settings$2f$components$2f$settings$2d$screen$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SettingsScreen"], {
@@ -6761,7 +6808,7 @@ function ClientApp() {
                                 onToast: setToast
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
-                                lineNumber: 289,
+                                lineNumber: 290,
                                 columnNumber: 15
                             }, this) : null
                         ]
@@ -6795,7 +6842,7 @@ function ClientApp() {
                 }
             }, void 0, false, {
                 fileName: "[project]/features/app/components/client-app.tsx",
-                lineNumber: 305,
+                lineNumber: 306,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$sheet$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Sheet"], {
@@ -6810,7 +6857,7 @@ function ClientApp() {
                                     children: "Settle up"
                                 }, void 0, false, {
                                     fileName: "[project]/features/app/components/client-app.tsx",
-                                    lineNumber: 323,
+                                    lineNumber: 324,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -6818,13 +6865,13 @@ function ClientApp() {
                                     children: "Clear the remaining balances"
                                 }, void 0, false, {
                                     fileName: "[project]/features/app/components/client-app.tsx",
-                                    lineNumber: 324,
+                                    lineNumber: 325,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/features/app/components/client-app.tsx",
-                            lineNumber: 322,
+                            lineNumber: 323,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6849,23 +6896,23 @@ function ClientApp() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/features/app/components/client-app.tsx",
-                                lineNumber: 327,
+                                lineNumber: 328,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/features/app/components/client-app.tsx",
-                            lineNumber: 326,
+                            lineNumber: 327,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/features/app/components/client-app.tsx",
-                    lineNumber: 321,
+                    lineNumber: 322,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/features/app/components/client-app.tsx",
-                lineNumber: 320,
+                lineNumber: 321,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -6886,12 +6933,12 @@ function ClientApp() {
                     children: toast
                 }, void 0, false, {
                     fileName: "[project]/features/app/components/client-app.tsx",
-                    lineNumber: 349,
+                    lineNumber: 350,
                     columnNumber: 11
                 }, this) : null
             }, void 0, false, {
                 fileName: "[project]/features/app/components/client-app.tsx",
-                lineNumber: 347,
+                lineNumber: 348,
                 columnNumber: 7
             }, this)
         ]

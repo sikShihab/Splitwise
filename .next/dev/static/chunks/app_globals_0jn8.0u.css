@@ -1374,8 +1374,38 @@
     outline-style: none;
   }
 
+  @media (hover: hover) {
+    .enabled\:hover\:translate-y-\[-1px\]:enabled:hover {
+      --tw-translate-y: -1px;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+  }
+
+  @media (hover: hover) {
+    .enabled\:hover\:border-\[color\:var\(--primary\)\]:enabled:hover {
+      border-color: var(--primary);
+    }
+  }
+
+  @media (hover: hover) {
+    .enabled\:hover\:bg-\[color\:var\(--accent\)\]:enabled:hover {
+      background-color: var(--accent);
+    }
+  }
+
+  @media (hover: hover) {
+    .enabled\:hover\:brightness-105:enabled:hover {
+      --tw-brightness: brightness(105%);
+      filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+    }
+  }
+
   .disabled\:pointer-events-none:disabled {
     pointer-events: none;
+  }
+
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
   }
 
   .disabled\:opacity-50:disabled {

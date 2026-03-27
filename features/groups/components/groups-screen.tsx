@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -52,7 +52,9 @@ export function GroupsScreen({
               <Input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="Group name" />
             </div>
             <Input value={groupDescription} onChange={(event) => setGroupDescription(event.target.value)} placeholder="Optional short description" />
+            {!groupName.trim() ? <p className="text-sm text-[color:var(--muted-foreground)]">Add a group name to enable the button.</p> : null}
             <Button
+              disabled={!groupName.trim()}
               onClick={() => {
                 if (!groupName.trim()) {
                   return;
@@ -116,3 +118,4 @@ export function GroupsScreen({
     </div>
   );
 }
+

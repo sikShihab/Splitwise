@@ -224,6 +224,7 @@ export function ClientApp() {
                   setActiveTab("groups");
                 }}
                 onOpenActivity={() => setActiveTab("activity")}
+                onOpenGroups={() => setActiveTab("groups")}
               />
             ) : null}
 
@@ -354,6 +355,7 @@ export function ClientApp() {
     </>
   );
 }
+
 
 
 
