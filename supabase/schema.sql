@@ -1,4 +1,4 @@
-create extension if not exists "pgcrypto";
+﻿create extension if not exists "pgcrypto";
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -445,3 +445,52 @@ begin
     execute 'alter publication supabase_realtime add table public.profiles';
   end if;
 end $$;
+
+alter table public.profiles add column if not exists country_code text default 'GLOBAL'
+  check (country_code in ('AU', 'BD', 'CA', 'EU', 'GB', 'GLOBAL', 'IN', 'SG', 'US'));
+
+create table if not exists public.saved_people (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.profiles(id) on delete cascade,
+  name text not null,
+  email text,
+  country_code text default 'GLOBAL'
+    check (country_code in ('AU', 'BD', 'CA', 'EU', 'GB', 'GLOBAL', 'IN', 'SG', 'US')),
+  group_ids uuid[] default '{}',
+  created_at timestamptz default now()
+);
+
+alter table public.saved_people enable row level security;
+
+drop policy if exists "Saved people visible by owner" on public.saved_people;
+drop policy if exists "Saved people editable by owner" on public.saved_people;
+drop policy if exists "Saved people insertable by owner" on public.saved_people;
+drop policy if exists "Saved people deletable by owner" on public.saved_people;
+
+create policy "Saved people visible by owner" on public.saved_people
+  for select using (owner_id = auth.uid());
+
+create policy "Saved people insertable by owner" on public.saved_people
+  for insert with check (owner_id = auth.uid());
+
+create policy "Saved people editable by owner" on public.saved_people
+  for update using (owner_id = auth.uid());
+
+create policy "Saved people deletable by owner" on public.saved_people
+  for delete using (owner_id = auth.uid());
+
+do $$
+begin
+  if exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'saved_people'
+  ) then
+    null;
+  else
+    execute 'alter publication supabase_realtime add table public.saved_people';
+  end if;
+end $$;
+

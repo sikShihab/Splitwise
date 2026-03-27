@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
+import { PersonAvatar } from "@/components/shared/person-avatar";
 import { cn, formatCurrency } from "@/lib/utils";
 import { CurrencyCode, Member, SplitMethod, SplitPreview } from "@/types/domain";
 
@@ -26,13 +27,13 @@ export function ChipSelector({
             type="button"
             onClick={() => onToggle(member.id)}
             className={cn(
-              "inline-flex min-h-[48px] items-center gap-2 rounded-full border px-4 py-2 text-sm transition",
+              "inline-flex min-h-[54px] items-center gap-3 rounded-full border px-3.5 py-2 text-sm transition",
               active
                 ? "border-[color:var(--primary)] bg-[color:var(--secondary)] text-[color:var(--foreground)]"
                 : "border-[color:var(--border)] bg-[color:var(--card)] text-[color:var(--muted-foreground)]",
             )}
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-white/60 text-base dark:bg-white/10">{member.avatar}</span>
+            <PersonAvatar name={member.name} avatarUrl={member.avatarUrl} flag={member.flag} className="h-9 w-9" showFlag={false} />
             <span>{member.name}</span>
           </motion.button>
         );
@@ -65,7 +66,7 @@ export function SplitPreviewPanel({ preview, members, currency }: { preview: Spl
           {preview.lines.map((line) => (
             <div key={line.memberId} className="flex items-center justify-between rounded-2xl bg-[color:var(--card)] px-4 py-3">
               <div className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[color:var(--secondary)] text-base">{members[line.memberId]?.avatar}</span>
+                <PersonAvatar name={members[line.memberId]?.name ?? "Member"} avatarUrl={members[line.memberId]?.avatarUrl} flag={members[line.memberId]?.flag ?? "GLOBAL"} className="h-9 w-9" showFlag={false} />
                 <span className="text-sm font-medium text-[color:var(--foreground)]">{members[line.memberId]?.name}</span>
               </div>
               <strong className="text-sm text-[color:var(--foreground)]">{formatCurrency(line.share, currency)}</strong>
@@ -81,10 +82,11 @@ export function AvatarStack({ members }: { members: Member[] }) {
   return (
     <div className="flex -space-x-3">
       {members.slice(0, 4).map((member) => (
-        <div key={member.id} className="grid h-10 w-10 place-items-center rounded-full border-2 border-[color:var(--background)] bg-[color:var(--secondary)] text-base shadow-sm">
-          {member.avatar}
+        <div key={member.id} className="rounded-full border-2 border-[color:var(--background)] bg-[color:var(--background)] shadow-sm">
+          <PersonAvatar name={member.name} avatarUrl={member.avatarUrl} flag={member.flag} className="h-10 w-10" showFlag={false} />
         </div>
       ))}
     </div>
   );
 }
+

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { User as AuthUser } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase/client";
-import { isMissingSupabaseTableError } from "@/lib/supabase/errors";
 import { CurrencyCode, ThemePreference, User } from "@/types/domain";
+import { getInitials } from "@/lib/utils";
 
 type LocalProfileCache = {
   full_name?: string;
@@ -12,6 +12,7 @@ type LocalProfileCache = {
   avatar_url?: string | null;
   currency?: string;
   theme_preference?: string;
+  country_code?: string;
 };
 
 const LOCAL_PROFILE_STORAGE_PREFIX = "fairshare.profile.v1";
@@ -46,7 +47,7 @@ export function useProfile(user?: AuthUser | null) {
       setLoading(true);
       const { data, error } = await supabase
         .from("profiles")
-        .select("id, full_name, email, avatar_url, currency, theme_preference")
+        .select("id, full_name, email, avatar_url, currency, theme_preference, country_code")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -77,6 +78,7 @@ export function useProfile(user?: AuthUser | null) {
     avatar_url?: string | null;
     currency: string;
     theme_preference: string;
+    country_code: string;
   }) {
     const applyLocalProfile = () => {
       writeLocalProfile(profileInput.id, profileInput);
@@ -84,9 +86,11 @@ export function useProfile(user?: AuthUser | null) {
         ...current,
         name: profileInput.full_name,
         email: profileInput.email,
+        avatar: getInitials(profileInput.full_name),
         avatarUrl: profileInput.avatar_url ?? null,
         currency: profileInput.currency as CurrencyCode,
         themePreference: profileInput.theme_preference as ThemePreference,
+        flag: profileInput.country_code as User["flag"],
       } : current);
     };
 
@@ -101,11 +105,8 @@ export function useProfile(user?: AuthUser | null) {
     try {
       const { error } = await supabase.from("profiles").upsert(profileInput);
       if (error) {
-        if (isMissingSupabaseTableError(error.message)) {
-          applyLocalProfile();
-          return { error: null };
-        }
-        return { error: error.message };
+        applyLocalProfile();
+        return { error: null };
       }
 
       applyLocalProfile();
@@ -123,11 +124,12 @@ export function useProfile(user?: AuthUser | null) {
 
     return saveProfile({
       id: activeUser.id,
-      full_name: input?.name ?? activeUser.user_metadata?.full_name ?? activeUser.email?.split("@")[0] ?? "Fairshare user",
+      full_name: input?.name ?? activeUser.user_metadata?.full_name ?? activeUser.email?.split("@")[0] ?? "FairShare user",
       email: input?.email ?? activeUser.email ?? "",
       avatar_url: profile?.avatarUrl ?? null,
       currency: profile?.currency ?? "AUD",
       theme_preference: profile?.themePreference ?? "system",
+      country_code: profile?.flag ?? "GLOBAL",
     });
   }
 
@@ -166,17 +168,19 @@ function toDomainUser(user: AuthUser, row: {
   avatar_url: string | null;
   currency: string | null;
   theme_preference: string | null;
+  country_code: string | null;
 } | null, localProfile: LocalProfileCache = {}): User {
-  const name = localProfile.full_name ?? row?.full_name ?? user.user_metadata?.full_name ?? user.email?.split("@")[0] ?? "Fairshare user";
+  const name = localProfile.full_name ?? row?.full_name ?? user.user_metadata?.full_name ?? user.email?.split("@")[0] ?? "FairShare user";
   return {
     id: user.id,
     name,
     email: localProfile.email ?? row?.email ?? user.email ?? "",
-    avatar: name.trim().charAt(0).toUpperCase() || "F",
+    avatar: getInitials(name),
     avatarUrl: localProfile.avatar_url ?? row?.avatar_url ?? null,
-    flag: "Global",
+    flag: (localProfile.country_code as User["flag"] | undefined) ?? (row?.country_code as User["flag"] | null) ?? "GLOBAL",
     currency: (localProfile.currency as CurrencyCode | undefined) ?? (row?.currency as CurrencyCode | null) ?? "AUD",
     themePreference: (localProfile.theme_preference as ThemePreference | undefined) ?? (row?.theme_preference as ThemePreference | null) ?? "system",
     notificationsEnabled: true,
   };
 }
+

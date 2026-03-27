@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 export const metadata: Metadata = {
-  title: "Fairshare",
-  description: "A premium mobile-first shared expense tracker.",
+  title: "FairShare",
+  description: "Shared expenses, personal reminders, and simple balances in one place.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

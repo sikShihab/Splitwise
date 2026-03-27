@@ -11,12 +11,13 @@
   SplitPreview,
   SplitPreviewLine,
 } from "@/types/domain";
-import { formatCurrency, formatRelativeBucket, roundCurrency } from "@/lib/utils";
+import { formatCurrency, formatRelativeBucket, getInitials, roundCurrency } from "@/lib/utils";
 
 const EXCHANGE_TO_USD: Record<CurrencyCode, number> = {
   USD: 1,
   AUD: 0.65,
   BDT: 0.0091,
+  EUR: 1.08,
 };
 
 export function convertCurrency(amount: number, from: CurrencyCode, to: CurrencyCode) {
@@ -49,11 +50,7 @@ export function calculateExactSplit(amount: number, splitDetails: Record<string,
       error: `Exact amounts must total ${amount.toFixed(2)}`,
     };
   }
-  return {
-    summary: "Exact split matches total",
-    lines,
-    valid: true,
-  };
+  return { summary: "Exact split matches the total", lines, valid: true };
 }
 
 export function calculatePercentageSplit(amount: number, splitDetails: Record<string, number>): SplitPreview {
@@ -69,16 +66,8 @@ export function calculatePercentageSplit(amount: number, splitDetails: Record<st
     };
   }
 
-  const lines = memberIds.map<SplitPreviewLine>((memberId) => ({
-    memberId,
-    share: roundCurrency((amount * splitDetails[memberId]) / 100),
-  }));
-
-  return {
-    summary: "Percent split is balanced",
-    lines,
-    valid: true,
-  };
+  const lines = memberIds.map<SplitPreviewLine>((memberId) => ({ memberId, share: roundCurrency((amount * splitDetails[memberId]) / 100) }));
+  return { summary: "Percent split is balanced", lines, valid: true };
 }
 
 export function buildSplitPreview(amount: number, memberIds: string[], method: Expense["splitMethod"], splitDetails: Record<string, number>, currency: CurrencyCode = "AUD"): SplitPreview {
@@ -92,11 +81,7 @@ export function buildSplitPreview(amount: number, memberIds: string[], method: E
   if (method === "equal") {
     const split = calculateEqualSplit(amount, memberIds);
     const lines = memberIds.map((memberId) => ({ memberId, share: split[memberId] }));
-    return {
-      summary: `Each person pays ${formatCurrency(lines[0]?.share ?? 0, currency)}`,
-      lines,
-      valid: true,
-    };
+    return { summary: `Each person pays ${formatCurrency(lines[0]?.share ?? 0, currency)}`, lines, valid: true };
   }
 
   if (method === "exact") {
@@ -155,14 +140,8 @@ export function calculateBalances(expenses: Expense[], settlements: Settlement[]
 }
 
 export function simplifyDebts(balances: Record<string, number>, members: Member[]) {
-  const creditors = Object.entries(balances)
-    .filter(([, amount]) => amount > 0.009)
-    .map(([memberId, amount]) => ({ memberId, amount }))
-    .sort((a, b) => b.amount - a.amount);
-  const debtors = Object.entries(balances)
-    .filter(([, amount]) => amount < -0.009)
-    .map(([memberId, amount]) => ({ memberId, amount: Math.abs(amount) }))
-    .sort((a, b) => b.amount - a.amount);
+  const creditors = Object.entries(balances).filter(([, amount]) => amount > 0.009).map(([memberId, amount]) => ({ memberId, amount })).sort((a, b) => b.amount - a.amount);
+  const debtors = Object.entries(balances).filter(([, amount]) => amount < -0.009).map(([memberId, amount]) => ({ memberId, amount: Math.abs(amount) })).sort((a, b) => b.amount - a.amount);
   const map = new Map(members.map((member) => [member.id, member]));
   const suggestions: Settlement[] = [];
   let creditorIndex = 0;
@@ -205,13 +184,7 @@ export function buildRelationships(userId: string, members: Member[], debtGraph:
       const youOwe = roundCurrency(debtGraph[userId]?.[member.id] ?? 0);
       const netBalance = roundCurrency(owesYou - youOwe);
       const status: MemberRelationship["status"] = netBalance > 0.009 ? "owed" : netBalance < -0.009 ? "owe" : "settled";
-      return {
-        member,
-        owesYou,
-        youOwe,
-        netBalance,
-        status,
-      };
+      return { member, owesYou, youOwe, netBalance, status };
     })
     .sort((a, b) => Math.abs(b.netBalance) - Math.abs(a.netBalance));
 }
@@ -232,23 +205,17 @@ export function buildPersonalRelationships(people: PersonalPerson[], debts: Pers
       const netBalance = roundCurrency(totals[person.id] ?? 0);
       const owesYou = netBalance > 0 ? netBalance : 0;
       const youOwe = netBalance < 0 ? Math.abs(netBalance) : 0;
-      const initials = person.name
-        .split(" ")
-        .map((part) => part[0] ?? "")
-        .join("")
-        .slice(0, 2)
-        .toUpperCase() || "P";
-
       const status: MemberRelationship["status"] = netBalance > 0.009 ? "owed" : netBalance < -0.009 ? "owe" : "settled";
 
       return {
         member: {
           id: person.id,
           name: person.name,
-          email: "",
-          avatar: initials,
+          email: person.email ?? "",
+          avatar: getInitials(person.name),
           avatarUrl: null,
-          flag: "Local",
+          flag: person.flag,
+          kind: "person",
           status: "active",
         },
         owesYou,
@@ -263,13 +230,14 @@ export function buildPersonalRelationships(people: PersonalPerson[], debts: Pers
 
 export function buildActivityFeed(state: AppState): ActivityItem[] {
   const memberMap = new Map(state.members.map((member) => [member.id, member]));
+  const groupMap = new Map(state.groups.map((group) => [group.id, group]));
 
   const expenseItems = state.expenses.map<ActivityItem>((expense) => ({
     id: `activity-expense-${expense.id}`,
     type: "expense",
     actorId: expense.paidBy,
-    title: `${memberMap.get(expense.paidBy)?.name ?? "Someone"} paid ${formatCurrency(expense.amount, expense.currency)} for ${expense.description}`,
-    subtitle: `${expense.participants.length} people - ${expense.category}`,
+    title: `${memberMap.get(expense.paidBy)?.name ?? "Someone"} added ${formatCurrency(expense.amount, expense.currency)} for ${expense.description}`,
+    subtitle: `${groupMap.get(expense.groupId)?.name ?? "Group"} · ${expense.participants.length} people${expense.notes ? ` · ${expense.notes}` : ""}`,
     relatedExpenseId: expense.id,
     timestamp: expense.createdAt,
   }));

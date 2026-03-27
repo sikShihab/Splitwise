@@ -1,4 +1,5 @@
-﻿export type CurrencyCode = "AUD" | "USD" | "BDT";
+﻿export type CurrencyCode = "AUD" | "USD" | "BDT" | "EUR";
+export type CountryCode = "AU" | "BD" | "CA" | "EU" | "GB" | "GLOBAL" | "IN" | "SG" | "US";
 export type ThemePreference = "light" | "dark" | "system";
 export type SplitMethod = "equal" | "exact" | "percentage";
 export type ActivityType = "expense" | "settlement" | "invite";
@@ -10,7 +11,7 @@ export interface User {
   email: string;
   avatar: string;
   avatarUrl?: string | null;
-  flag: string;
+  flag: CountryCode;
   currency: CurrencyCode;
   themePreference: ThemePreference;
   notificationsEnabled: boolean;
@@ -22,7 +23,8 @@ export interface Member {
   email: string;
   avatar: string;
   avatarUrl?: string | null;
-  flag: string;
+  flag: CountryCode;
+  kind: "account" | "person";
   status: "active" | "invited";
 }
 
@@ -48,7 +50,7 @@ export interface Expense {
   splitMethod: SplitMethod;
   splitDetails: Record<string, number>;
   notes?: string;
-  groupId?: string;
+  groupId: string;
   date: string;
   createdAt: string;
 }
@@ -78,6 +80,9 @@ export interface Invite {
 export interface PersonalPerson {
   id: string;
   name: string;
+  email?: string;
+  flag: CountryCode;
+  groupIds: string[];
   createdAt: string;
 }
 

@@ -1,6 +1,25 @@
-import { clsx, type ClassValue } from "clsx";
+﻿import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { CurrencyCode } from "@/types/domain";
+import { CountryCode, CurrencyCode } from "@/types/domain";
+
+export const currencyOptions: Array<{ code: CurrencyCode; label: string }> = [
+  { code: "AUD", label: "A$ Australian dollar" },
+  { code: "USD", label: "$ US dollar" },
+  { code: "BDT", label: "Tk Bangladeshi taka" },
+  { code: "EUR", label: "EUR Euro" },
+];
+
+export const countryOptions: Array<{ code: CountryCode; label: string }> = [
+  { code: "BD", label: "Bangladesh" },
+  { code: "AU", label: "Australia" },
+  { code: "US", label: "United States" },
+  { code: "GB", label: "United Kingdom" },
+  { code: "CA", label: "Canada" },
+  { code: "IN", label: "India" },
+  { code: "SG", label: "Singapore" },
+  { code: "EU", label: "Europe" },
+  { code: "GLOBAL", label: "No country" },
+];
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -10,6 +29,7 @@ export function formatCurrency(amount: number, currency: CurrencyCode) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
     currency,
+    currencyDisplay: "narrowSymbol",
     maximumFractionDigits: 2,
   }).format(amount);
 }
@@ -48,3 +68,13 @@ export function generateId(prefix: string) {
 export function hoursAgo(hours: number) {
   return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
 }
+
+export function getInitials(name: string) {
+  return name
+    .split(" ")
+    .map((part) => part[0] ?? "")
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "FS";
+}
+

@@ -1,14 +1,16 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Sparkles } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { FairShareLogo } from "@/components/shared/fairshare-logo";
+import { AppleIcon, GoogleIcon } from "@/components/shared/brand-icons";
 
 type AuthMode = "login" | "signup" | "forgot";
 type SocialProvider = "google" | "apple";
@@ -35,7 +37,7 @@ type AuthFormValues = {
 };
 
 const signupSchema = z.object({
-  name: z.string().min(2, "Add your full name."),
+  name: z.string().min(2, "Add your name."),
   email: z.string().email("Enter a valid email."),
   password: z.string().min(6, "Use at least 6 characters."),
 });
@@ -43,7 +45,7 @@ const signupSchema = z.object({
 const loginSchema = z.object({
   name: z.string(),
   email: z.string().email("Enter a valid email."),
-  password: z.string().min(6, "Use at least 6 characters."),
+  password: z.string().min(6, "Enter your password."),
 });
 
 const forgotSchema = z.object({
@@ -80,43 +82,24 @@ export function AuthScreen({
     setOauthPending(null);
   }, [form, mode]);
 
-  const headline = mode === "signup" ? "Shared money, made softer" : mode === "login" ? "Welcome back" : "Reset your password";
-  const description = mode === "signup"
-    ? "A premium mobile-first expense app for couples, friends, and groups who want clarity without friction."
-    : mode === "login"
-      ? "Everything stays in sync across the groups you share."
-      : "Enter your email and we will send a reset link through Supabase Auth.";
+  const heading = mode === "signup" ? "Create your account" : mode === "login" ? "Welcome back" : "Reset password";
+  const subtitle = mode === "signup" ? "Continue with email." : mode === "login" ? "Log in to FairShare." : "We’ll send a reset link.";
 
   return (
-    <div className="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-8 px-4 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-      <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 px-1 sm:px-6">
-        <div className="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[image:var(--hero-gradient)] text-2xl shadow-[var(--card-shadow)]">
-          <Sparkles className="h-6 w-6 text-[color:var(--foreground)]" />
-        </div>
-        <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--muted-foreground)]">Fairshare</p>
-          <h1 className="max-w-lg text-4xl font-semibold tracking-tight text-[color:var(--foreground)] sm:text-5xl">{headline}</h1>
-          <p className="max-w-lg text-base leading-7 text-[color:var(--muted-foreground)]">{description}</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            ["Fast splits", "Equal, exact, and percentage calculations update instantly."],
-            ["Emotionally easy", "Balances stay calm, clear, and less awkward to talk about."],
-            ["Beautiful anywhere", "Light, dark, and system themes feel intentional and premium."],
-          ].map(([title, body]) => (
-            <Card key={title} className="bg-[color:var(--surface-elevated)]">
-              <CardContent className="space-y-2 p-5">
-                <p className="font-medium text-[color:var(--foreground)]">{title}</p>
-                <p className="text-sm leading-6 text-[color:var(--muted-foreground)]">{body}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </motion.section>
+    <div className="mx-auto grid min-h-screen w-full max-w-6xl place-items-center px-4 py-8">
+      <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
+        <Card className="relative overflow-hidden border border-[color:var(--border)] bg-[color:var(--surface-elevated)] shadow-[var(--card-shadow)]">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,220,232,0.65),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(213,94,136,0.12),transparent_34%)] dark:bg-[radial-gradient(circle_at_top,rgba(126,84,113,0.34),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(236,139,176,0.12),transparent_34%)]" />
+          <CardContent className="relative space-y-6 p-6 sm:p-7">
+            <div className="space-y-3 text-center">
+              <FairShareLogo size={44} className="justify-center" />
+              <div>
+                <p className="text-sm font-medium text-[color:var(--muted-foreground)]">FairShare</p>
+                <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[color:var(--foreground)]">{heading}</h1>
+                <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">{subtitle}</p>
+              </div>
+            </div>
 
-      <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="mx-auto max-w-md overflow-hidden bg-[color:var(--surface-elevated)]">
-          <CardContent className="space-y-6 p-6 sm:p-7">
             <div className="grid grid-cols-3 rounded-full bg-[color:var(--secondary)] p-1">
               {(["signup", "login", "forgot"] as AuthMode[]).map((value) => (
                 <button
@@ -136,7 +119,7 @@ export function AuthScreen({
                   type="button"
                   variant="outline"
                   size="lg"
-                  className="w-full"
+                  className="w-full justify-center gap-2"
                   disabled={form.formState.isSubmitting || oauthPending !== null}
                   onClick={async () => {
                     setServerError(null);
@@ -148,13 +131,14 @@ export function AuthScreen({
                     }
                   }}
                 >
+                  <GoogleIcon />
                   {oauthPending === "google" ? "Opening Google..." : "Continue with Google"}
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
                   size="lg"
-                  className="w-full"
+                  className="w-full justify-center gap-2"
                   disabled={form.formState.isSubmitting || oauthPending !== null}
                   onClick={async () => {
                     setServerError(null);
@@ -166,13 +150,9 @@ export function AuthScreen({
                     }
                   }}
                 >
+                  <AppleIcon />
                   {oauthPending === "apple" ? "Opening Apple..." : "Continue with Apple"}
                 </Button>
-                <div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[color:var(--muted-foreground)]">
-                  <span className="h-px flex-1 bg-[color:var(--border)]" />
-                  <span>or use email</span>
-                  <span className="h-px flex-1 bg-[color:var(--border)]" />
-                </div>
               </div>
             ) : null}
 
@@ -197,7 +177,7 @@ export function AuthScreen({
                 {mode === "signup" ? (
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-[color:var(--foreground)]">Name</label>
-                    <Input placeholder="How should your profile appear?" {...form.register("name")} />
+                    <Input placeholder="Your name" {...form.register("name")} />
                     <FieldError message={form.formState.errors.name?.message} />
                   </div>
                 ) : null}
@@ -212,7 +192,7 @@ export function AuthScreen({
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-[color:var(--foreground)]">Password</label>
                     <div className="relative">
-                      <Input type={showPassword ? "text" : "password"} placeholder="Enter your password" {...form.register("password")} className="pr-12" />
+                      <Input type={showPassword ? "text" : "password"} placeholder={mode === "signup" ? "Use a password you'll remember" : "Password"} {...form.register("password")} className="pr-12" />
                       <button type="button" onClick={() => setShowPassword((current) => !current)} className="absolute inset-y-0 right-3 my-auto h-9 w-9 rounded-full text-[color:var(--muted-foreground)] transition hover:bg-[color:var(--secondary)]">
                         {showPassword ? <EyeOff className="mx-auto h-4 w-4" /> : <Eye className="mx-auto h-4 w-4" />}
                       </button>
@@ -224,13 +204,13 @@ export function AuthScreen({
                 {serverError ? <FieldError message={serverError} /> : null}
 
                 <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting || oauthPending !== null}>
-                  {form.formState.isSubmitting ? "Please wait..." : mode === "signup" ? "Create account" : mode === "login" ? "Log in" : "Send reset email"}
+                  {form.formState.isSubmitting ? "Please wait..." : mode === "signup" ? "Create account" : mode === "login" ? "Log in" : "Send reset link"}
                 </Button>
               </motion.form>
             </AnimatePresence>
           </CardContent>
         </Card>
-      </motion.section>
+      </motion.div>
     </div>
   );
 }

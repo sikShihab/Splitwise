@@ -1,4 +1,4 @@
-import { EmptyState, SectionHeader, SettlementCard } from "@/components/shared/cards";
+﻿import { EmptyState, SectionHeader, SettlementCard } from "@/components/shared/cards";
 import { CurrencyCode, Member, Settlement } from "@/types/domain";
 
 export function SettlementsScreen({
@@ -16,10 +16,10 @@ export function SettlementsScreen({
 
   return (
     <div className="space-y-4">
-      <SectionHeader title="Settlements" subtitle="The easiest path to getting everything back to zero" />
+      <SectionHeader title="Settlements" />
       {settlements.length ? settlements.map((settlement) => (
         <SettlementCard key={settlement.id} settlement={settlement} members={memberNames} currency={currency} onMarkSettled={settlement.status === "pending" ? () => onMarkSettled(settlement.id) : undefined} />
-      )) : <EmptyState title="All settled" description="Nothing is waiting for repayment right now." />}
+      )) : <EmptyState title="All settled" description="Nothing pending." />}
     </div>
   );
 }
