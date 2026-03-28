@@ -1,8 +1,10 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
+import { Search } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { PersonAvatar } from "@/components/shared/person-avatar";
 import { cn, formatCurrency } from "@/lib/utils";
 import { CurrencyCode, Member, SplitMethod, SplitPreview } from "@/types/domain";
@@ -45,10 +47,10 @@ export function ChipSelector({
 export function SplitMethodTabs({ value, onChange }: { value: SplitMethod; onChange: (value: SplitMethod) => void }) {
   return (
     <Tabs value={value} onValueChange={(next) => onChange(next as SplitMethod)}>
-      <TabsList>
-        <TabsTrigger value="equal">Equal</TabsTrigger>
-        <TabsTrigger value="exact">Exact</TabsTrigger>
-        <TabsTrigger value="percentage">Percentage</TabsTrigger>
+      <TabsList className="grid w-full grid-cols-3 rounded-[24px]">
+        <TabsTrigger className="min-w-0 px-3 text-xs sm:px-4 sm:text-sm" value="equal">Equal</TabsTrigger>
+        <TabsTrigger className="min-w-0 px-3 text-xs sm:px-4 sm:text-sm" value="exact">Exact</TabsTrigger>
+        <TabsTrigger className="min-w-0 px-3 text-xs sm:px-4 sm:text-sm" value="percentage">Percent</TabsTrigger>
       </TabsList>
     </Tabs>
   );
@@ -90,3 +92,11 @@ export function AvatarStack({ members }: { members: Member[] }) {
   );
 }
 
+export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
+  return (
+    <div className="relative">
+      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--muted-foreground)]" />
+      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="pl-10" />
+    </div>
+  );
+}

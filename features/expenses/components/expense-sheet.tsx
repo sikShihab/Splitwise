@@ -1,18 +1,20 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { SpendBrandSuggestions, getSuggestedCategories } from "@/components/shared/spend-ideas";
 import { ChipSelector, SplitMethodTabs, SplitPreviewPanel } from "@/components/shared/selectors";
 import { buildSplitPreview } from "@/lib/expense-logic";
 import { currencyOptions } from "@/lib/utils";
-import { CurrencyCode, Expense, Group, Member, SplitMethod } from "@/types/domain";
+import { CountryCode, CurrencyCode, Expense, Group, Member, SplitMethod } from "@/types/domain";
 import { generateId } from "@/lib/utils";
 
 const formSchema = z.object({
@@ -36,6 +38,7 @@ export function ExpenseSheet({
   groups,
   currency,
   currentUserId,
+  currentUserFlag,
   currentGroupId,
   onAddExpense,
 }: {
@@ -45,10 +48,12 @@ export function ExpenseSheet({
   groups: Group[];
   currency: CurrencyCode;
   currentUserId: string;
+  currentUserFlag: CountryCode;
   currentGroupId: string;
   onAddExpense: (expense: Expense) => void | Promise<void>;
 }) {
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [amountInput, setAmountInput] = useState("");
   const [shareInputs, setShareInputs] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<FormValues>({
@@ -70,8 +75,9 @@ export function ExpenseSheet({
   const activeGroup = useMemo(() => groups.find((group) => group.id === values.groupId) ?? groups[0], [groups, values.groupId]);
   const availableMembers = useMemo(() => members.filter((member) => activeGroup?.memberIds.includes(member.id)), [activeGroup, members]);
   const splitDetails = useMemo(() => Object.fromEntries(values.participants.map((participantId) => [participantId, Number(shareInputs[participantId] ?? 0)])), [values.participants, shareInputs]);
-  const preview = buildSplitPreview(Number(values.amount || 0), values.participants, values.splitMethod, values.splitMethod === "equal" ? {} : splitDetails, values.currency);
+  const preview = buildSplitPreview(Number(amountInput || 0), values.participants, values.splitMethod, values.splitMethod === "equal" ? {} : splitDetails, values.currency);
   const memberMap = Object.fromEntries(members.map((member) => [member.id, member]));
+  const suggestedCategories = useMemo(() => getSuggestedCategories(currentUserFlag), [currentUserFlag]);
 
   useEffect(() => {
     if (open) {
@@ -86,6 +92,7 @@ export function ExpenseSheet({
         currency,
         notes: "",
       });
+      setAmountInput("");
       setShareInputs({});
       setShowAdvanced(false);
       setFormError(null);
@@ -115,6 +122,11 @@ export function ExpenseSheet({
           className="mt-6 space-y-5"
           onSubmit={form.handleSubmit(async (data) => {
             setFormError(null);
+            const amountValue = Number(amountInput);
+            if (!amountInput.trim() || !Number.isFinite(amountValue) || amountValue <= 0) {
+              form.setError("amount", { type: "manual", message: "Add an amount." });
+              return;
+            }
             if (!preview.valid) {
               setFormError(preview.error ?? "Check the split before saving.");
               return;
@@ -123,7 +135,7 @@ export function ExpenseSheet({
               await onAddExpense({
                 id: generateId("expense"),
                 description: data.description,
-                amount: data.amount,
+                amount: amountValue,
                 currency: data.currency,
                 category: data.category,
                 paidBy: data.paidBy,
@@ -144,8 +156,22 @@ export function ExpenseSheet({
           <div className="rounded-[28px] bg-[color:var(--surface-elevated)] p-5">
             <label className="text-sm font-medium text-[color:var(--muted-foreground)]">Amount</label>
             <div className="mt-3 flex items-center gap-3 rounded-3xl border border-[color:var(--border)] bg-[color:var(--card)] px-4 py-3">
-              <span className="text-sm font-medium text-[color:var(--muted-foreground)]">{values.currency}</span>
-              <input type="number" step="0.01" className="w-full bg-transparent text-4xl font-semibold tracking-tight text-[color:var(--foreground)] outline-none" {...form.register("amount", { valueAsNumber: true })} />
+              <span className="rounded-full bg-[color:var(--surface)] px-3 py-1.5 text-sm font-medium text-[color:var(--muted-foreground)]">{values.currency}</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                placeholder="0.00"
+                value={amountInput}
+                onChange={(event) => {
+                  const sanitized = event.target.value.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+                  setAmountInput(sanitized);
+                  form.setValue("amount", sanitized ? Number(sanitized) : 0, { shouldValidate: true, shouldDirty: true });
+                  if (form.formState.errors.amount) {
+                    form.clearErrors("amount");
+                  }
+                }}
+                className="w-full bg-transparent text-4xl font-semibold tracking-tight text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)]/50"
+              />
             </div>
             {form.formState.errors.amount ? <p className="mt-2 text-sm text-[color:var(--danger)]">{form.formState.errors.amount.message}</p> : null}
           </div>
@@ -156,18 +182,47 @@ export function ExpenseSheet({
               <Input placeholder="Lunch, groceries, fuel" {...form.register("description")} />
               {form.formState.errors.description ? <p className="text-sm text-[color:var(--danger)]">{form.formState.errors.description.message}</p> : null}
             </div>
+
+            <div className="space-y-3 rounded-[24px] border border-[color:var(--border)] bg-[color:var(--card)] p-4">
+              <p className="text-sm font-medium text-[color:var(--foreground)]">Suggestions</p>
+              <SpendBrandSuggestions
+                country={currentUserFlag}
+                onSelect={(brand) => {
+                  form.setValue("description", brand.name, { shouldValidate: true, shouldDirty: true });
+                  form.setValue("category", brand.category, { shouldValidate: true, shouldDirty: true });
+                }}
+              />
+              <div className="flex flex-wrap gap-2">
+                {suggestedCategories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => {
+                      form.setValue("category", category, { shouldValidate: true, shouldDirty: true });
+                      setShowAdvanced(true);
+                    }}
+                    className={`rounded-full border px-3 py-2 text-sm font-medium transition ${values.category === category ? "border-[color:var(--primary)] bg-[color:var(--secondary)] text-[color:var(--foreground)]" : "border-[color:var(--border)] bg-[color:var(--surface)] text-[color:var(--muted-foreground)] hover:border-[color:var(--primary)]"}`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-2">
               <label className="text-sm font-medium text-[color:var(--foreground)]">Group</label>
-              <div className="relative">
-                <select className="h-12 w-full appearance-none rounded-2xl border border-[color:var(--input)] bg-[color:var(--surface)] px-4 pr-10 text-sm text-[color:var(--foreground)]" {...form.register("groupId")}>
-                  {groups.map((group) => <option key={group.id} value={group.id}>{`${group.emoji} ${group.name}`}</option>)}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--muted-foreground)]" />
-              </div>
+              <Select value={values.groupId || undefined} onValueChange={(value) => form.setValue("groupId", value, { shouldValidate: true })}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Choose a group" />
+                </SelectTrigger>
+                <SelectContent>
+                  {groups.map((group) => <SelectItem key={group.id} value={group.id}>{`${group.emoji} ${group.name}`}</SelectItem>)}
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
-          <button type="button" onClick={() => setShowAdvanced((current) => !current)} className="flex w-full items-center justify-between rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)] px-4 py-3 text-left text-sm font-medium text-[color:var(--foreground)]">
+          <button type="button" onClick={() => setShowAdvanced((current) => !current)} className="flex w-full items-center justify-between rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)] px-4 py-3 text-left text-sm font-medium text-[color:var(--foreground)] hover:border-[color:var(--primary)] hover:bg-[color:var(--surface)]">
             <span className="flex items-center gap-2"><SlidersHorizontal className="h-4 w-4" /> Advanced options</span>
             <span className="text-[color:var(--muted-foreground)]">{showAdvanced ? "Hide" : "Show"}</span>
           </button>
@@ -181,15 +236,25 @@ export function ExpenseSheet({
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[color:var(--foreground)]">Currency</label>
-                  <select className="h-12 w-full rounded-2xl border border-[color:var(--input)] bg-[color:var(--surface)] px-4 text-sm text-[color:var(--foreground)]" {...form.register("currency")}>
-                    {currencyOptions.map((option) => <option key={option.code} value={option.code}>{option.label}</option>)}
-                  </select>
+                  <Select value={values.currency} onValueChange={(value) => form.setValue("currency", value as CurrencyCode, { shouldValidate: true })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choose currency" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {currencyOptions.map((option) => <SelectItem key={option.code} value={option.code}>{option.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[color:var(--foreground)]">Paid by</label>
-                  <select className="h-12 w-full rounded-2xl border border-[color:var(--input)] bg-[color:var(--surface)] px-4 text-sm text-[color:var(--foreground)]" {...form.register("paidBy")}>
-                    {availableMembers.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
-                  </select>
+                  <Select value={values.paidBy || undefined} onValueChange={(value) => form.setValue("paidBy", value, { shouldValidate: true })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choose who paid" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableMembers.map((member) => <SelectItem key={member.id} value={member.id}>{member.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[color:var(--foreground)]">Split method</label>
@@ -239,6 +304,3 @@ export function ExpenseSheet({
     </Sheet>
   );
 }
-
-
-

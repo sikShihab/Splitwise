@@ -168,7 +168,7 @@ export function simplifyDebts(balances: Record<string, number>, members: Member[
 
   return suggestions.map((suggestion) => ({
     ...suggestion,
-    title: `${map.get(suggestion.fromMemberId)?.name ?? "Someone"} pays ${map.get(suggestion.toMemberId)?.name ?? "someone"}`,
+    title: `${map.get(suggestion.fromMemberId)?.name ?? "Someone"} needs to pay ${map.get(suggestion.toMemberId)?.name ?? "someone"}`,
   }));
 }
 
@@ -285,5 +285,6 @@ export function getMonthlySpend(expenses: Expense[], currency: CurrencyCode) {
       .reduce((sum, expense) => sum + convertCurrency(expense.amount, expense.currency, currency), 0),
   );
 }
+
 
 

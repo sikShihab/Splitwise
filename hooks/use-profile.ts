@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { User as AuthUser } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase/client";
 import { CurrencyCode, ThemePreference, User } from "@/types/domain";
-import { getInitials } from "@/lib/utils";
+import { getDefaultTimeZone, getInitials } from "@/lib/utils";
 
 type LocalProfileCache = {
   full_name?: string;
@@ -13,6 +13,13 @@ type LocalProfileCache = {
   currency?: string;
   theme_preference?: string;
   country_code?: string;
+  phone_number?: string;
+  time_zone?: string;
+  language?: string;
+  friend_discovery_enabled?: boolean;
+  notifications_enabled?: boolean;
+  favorite_group_ids?: string[];
+  favorite_person_ids?: string[];
 };
 
 const LOCAL_PROFILE_STORAGE_PREFIX = "fairshare.profile.v1";
@@ -79,6 +86,13 @@ export function useProfile(user?: AuthUser | null) {
     currency: string;
     theme_preference: string;
     country_code: string;
+    phone_number?: string;
+    time_zone?: string;
+    language?: string;
+    friend_discovery_enabled?: boolean;
+    notifications_enabled?: boolean;
+    favorite_group_ids?: string[];
+    favorite_person_ids?: string[];
   }) {
     const applyLocalProfile = () => {
       writeLocalProfile(profileInput.id, profileInput);
@@ -91,10 +105,26 @@ export function useProfile(user?: AuthUser | null) {
         currency: profileInput.currency as CurrencyCode,
         themePreference: profileInput.theme_preference as ThemePreference,
         flag: profileInput.country_code as User["flag"],
+        phoneNumber: profileInput.phone_number ?? current.phoneNumber,
+        timeZone: profileInput.time_zone ?? current.timeZone,
+        language: profileInput.language ?? current.language,
+        friendDiscoveryEnabled: profileInput.friend_discovery_enabled ?? current.friendDiscoveryEnabled,
+        notificationsEnabled: profileInput.notifications_enabled ?? current.notificationsEnabled,
+        favoriteGroupIds: profileInput.favorite_group_ids ?? current.favoriteGroupIds,
+        favoritePersonIds: profileInput.favorite_person_ids ?? current.favoritePersonIds,
       } : current);
     };
 
     const shouldKeepLocalOnly = Boolean(profileInput.avatar_url?.startsWith("data:"));
+    const profileRow = {
+      id: profileInput.id,
+      full_name: profileInput.full_name,
+      email: profileInput.email,
+      avatar_url: profileInput.avatar_url ?? null,
+      currency: profileInput.currency,
+      theme_preference: profileInput.theme_preference,
+      country_code: profileInput.country_code,
+    };
 
     if (!supabase || !isSupabaseConfigured || shouldKeepLocalOnly) {
       applyLocalProfile();
@@ -103,7 +133,7 @@ export function useProfile(user?: AuthUser | null) {
 
     setSaving(true);
     try {
-      const { error } = await supabase.from("profiles").upsert(profileInput);
+      const { error } = await supabase.from("profiles").upsert(profileRow);
       if (error) {
         applyLocalProfile();
         return { error: null };
@@ -130,6 +160,13 @@ export function useProfile(user?: AuthUser | null) {
       currency: profile?.currency ?? "AUD",
       theme_preference: profile?.themePreference ?? "system",
       country_code: profile?.flag ?? "GLOBAL",
+      phone_number: profile?.phoneNumber ?? "",
+      time_zone: profile?.timeZone ?? getDefaultTimeZone(),
+      language: profile?.language ?? "en",
+      friend_discovery_enabled: profile?.friendDiscoveryEnabled ?? true,
+      notifications_enabled: profile?.notificationsEnabled ?? true,
+      favorite_group_ids: profile?.favoriteGroupIds ?? [],
+      favorite_person_ids: profile?.favoritePersonIds ?? [],
     });
   }
 
@@ -180,7 +217,12 @@ function toDomainUser(user: AuthUser, row: {
     flag: (localProfile.country_code as User["flag"] | undefined) ?? (row?.country_code as User["flag"] | null) ?? "GLOBAL",
     currency: (localProfile.currency as CurrencyCode | undefined) ?? (row?.currency as CurrencyCode | null) ?? "AUD",
     themePreference: (localProfile.theme_preference as ThemePreference | undefined) ?? (row?.theme_preference as ThemePreference | null) ?? "system",
-    notificationsEnabled: true,
+    notificationsEnabled: localProfile.notifications_enabled ?? true,
+    phoneNumber: localProfile.phone_number ?? "",
+    timeZone: localProfile.time_zone ?? getDefaultTimeZone(),
+    language: localProfile.language ?? "en",
+    friendDiscoveryEnabled: localProfile.friend_discovery_enabled ?? true,
+    favoriteGroupIds: Array.isArray(localProfile.favorite_group_ids) ? localProfile.favorite_group_ids : [],
+    favoritePersonIds: Array.isArray(localProfile.favorite_person_ids) ? localProfile.favorite_person_ids : [],
   };
 }
-

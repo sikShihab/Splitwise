@@ -86,12 +86,12 @@ export function useAuth() {
     return { error: error?.message ?? null };
   }
 
-  async function signOut() {
+  async function signOut(scope: "local" | "global" = "local") {
     if (!supabase) {
       return { error: "Supabase is not configured." };
     }
 
-    const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut({ scope });
     return { error: error?.message ?? null };
   }
 

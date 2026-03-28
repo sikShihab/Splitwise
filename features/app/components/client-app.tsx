@@ -1,7 +1,9 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { LoadingSkeleton } from "@/components/shared/cards";
+import { NotificationItem } from "@/components/shared/notification-center";
 import { AppShell } from "@/features/app/components/app-shell";
 import { AuthScreen } from "@/features/auth/components/auth-screen";
 import { DashboardScreen } from "@/features/dashboard/components/dashboard-screen";
@@ -12,12 +14,14 @@ import { SettingsScreen } from "@/features/settings/components/settings-screen";
 import { SettlementsScreen } from "@/features/settlements/components/settlements-screen";
 import { ExpenseSheet } from "@/features/expenses/components/expense-sheet";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
-import { LoadingSkeleton } from "@/components/shared/cards";
+import { Button } from "@/components/ui/button";
+import { SplashScreen } from "@/components/shared/splash-screen";
 import { buildActivityFeed, buildRelationships, calculateBalances, convertCurrency, getMonthlySpend, getUserNetBalance, groupActivityByDay, simplifyDebts } from "@/lib/expense-logic";
 import { useAuth } from "@/hooks/use-auth";
+import { useInstallPrompt } from "@/hooks/use-install-prompt";
 import { useProfile } from "@/hooks/use-profile";
 import { useWorkspace } from "@/hooks/use-workspace";
-import { GroupSummary, NavTab, Settlement } from "@/types/domain";
+import { AppState, GroupSummary, NavTab, Settlement } from "@/types/domain";
 import { formatCurrency } from "@/lib/utils";
 
 const pageTitles: Record<NavTab, string> = {
@@ -28,9 +32,17 @@ const pageTitles: Record<NavTab, string> = {
   settings: "Settings",
 };
 
+type ToastState = {
+  id: string;
+  message: string;
+  actionLabel?: string;
+  onAction?: () => void | Promise<void>;
+};
+
 export function ClientApp() {
   const { user: authUser, loading: authLoading, signIn, signInWithOAuth, signOut, signUp, resetPassword } = useAuth();
-  const { profile, loading: profileLoading, ensureProfile } = useProfile(authUser);
+  const { profile, loading: profileLoading, saveProfile, ensureProfile } = useProfile(authUser);
+  const installPrompt = useInstallPrompt();
   const {
     state,
     loading: workspaceLoading,
@@ -39,25 +51,32 @@ export function ClientApp() {
     createExpense,
     createInvite,
     acceptInvite,
+    leaveGroup,
+    undoLeaveGroup,
     completeSettlement,
+    undoCompleteSettlement,
     createPersonalPerson,
     updatePersonalPerson,
     deletePersonalPerson,
+    undoDeletePersonalPerson,
     createPersonalDebt,
     settlePersonalDebt,
     setLocalUser,
   } = useWorkspace(profile, authUser);
   const [booting, setBooting] = useState(true);
   const [activeTab, setActiveTab] = useState<NavTab>("home");
+  const [tabLoading, setTabLoading] = useState(false);
   const [selectedGroupId, setSelectedGroupId] = useState<string>("");
   const [expenseSheetOpen, setExpenseSheetOpen] = useState(false);
   const [settlementsOpen, setSettlementsOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<ToastState | null>(null);
   const [incomingInviteId, setIncomingInviteId] = useState<string | null>(null);
   const [dismissedReminderIds, setDismissedReminderIds] = useState<string[]>([]);
+  const [readNotificationIds, setReadNotificationIds] = useState<string[]>([]);
+  const tabLoadingTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setBooting(false), 250);
+    const timer = window.setTimeout(() => setBooting(false), 1150);
     const params = new URLSearchParams(window.location.search);
     const invite = params.get("invite");
     if (invite) {
@@ -67,16 +86,39 @@ export function ClientApp() {
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (tabLoadingTimerRef.current) {
+        window.clearTimeout(tabLoadingTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!profile) {
+      setReadNotificationIds([]);
+      return;
+    }
+
+    try {
+      const saved = window.localStorage.getItem(getNotificationsReadKey(profile.id));
+      const parsed = saved ? JSON.parse(saved) : [];
+      setReadNotificationIds(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      setReadNotificationIds([]);
+    }
+  }, [profile]);
+
+  useEffect(() => {
     if (!toast) {
       return;
     }
-    const timer = window.setTimeout(() => setToast(null), 2800);
+    const timer = window.setTimeout(() => setToast((current) => current?.id === toast.id ? null : current), toast.onAction ? 5200 : 2800);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
   useEffect(() => {
     if (workspaceError) {
-      setToast(workspaceError);
+      showToast(workspaceError);
     }
   }, [workspaceError]);
 
@@ -89,6 +131,85 @@ export function ClientApp() {
       setSelectedGroupId(state.groups[0]?.id ?? "");
     }
   }, [selectedGroupId, state]);
+
+  function showToast(message: string, action?: { label: string; onClick: () => void | Promise<void> }) {
+    setToast({
+      id: crypto.randomUUID(),
+      message,
+      actionLabel: action?.label,
+      onAction: action?.onClick,
+    });
+  }
+
+  function navigateToTab(nextTab: NavTab) {
+    if (nextTab === activeTab) {
+      return;
+    }
+    setActiveTab(nextTab);
+    setTabLoading(true);
+    if (tabLoadingTimerRef.current) {
+      window.clearTimeout(tabLoadingTimerRef.current);
+    }
+    tabLoadingTimerRef.current = window.setTimeout(() => setTabLoading(false), 220);
+  }
+
+  async function persistUserPreferences(nextUser: AppState["user"]) {
+    setLocalUser(nextUser);
+    const result = await saveProfile({
+      id: nextUser.id,
+      full_name: nextUser.name,
+      email: nextUser.email,
+      avatar_url: nextUser.avatarUrl ?? null,
+      currency: nextUser.currency,
+      theme_preference: nextUser.themePreference,
+      country_code: nextUser.flag,
+      phone_number: nextUser.phoneNumber,
+      time_zone: nextUser.timeZone,
+      language: nextUser.language,
+      friend_discovery_enabled: nextUser.friendDiscoveryEnabled,
+      notifications_enabled: nextUser.notificationsEnabled,
+      favorite_group_ids: nextUser.favoriteGroupIds,
+      favorite_person_ids: nextUser.favoritePersonIds,
+    });
+
+    if (result.error) {
+      showToast(result.error);
+    }
+
+    return result;
+  }
+
+  async function toggleFavoriteGroup(groupId: string) {
+    if (!state) {
+      return;
+    }
+
+    const favoriteGroupIds = state.user.favoriteGroupIds;
+    const nextUser = {
+      ...state.user,
+      favoriteGroupIds: favoriteGroupIds.includes(groupId)
+        ? favoriteGroupIds.filter((entry) => entry !== groupId)
+        : [groupId, ...favoriteGroupIds],
+    };
+
+    await persistUserPreferences(nextUser);
+  }
+
+  async function toggleFavoritePerson(personId: string) {
+    if (!state) {
+      return;
+    }
+
+    const favoritePersonIds = state.user.favoritePersonIds;
+    const nextUser = {
+      ...state.user,
+      favoritePersonIds: favoritePersonIds.includes(personId)
+        ? favoritePersonIds.filter((entry) => entry !== personId)
+        : [personId, ...favoritePersonIds],
+    };
+
+    await persistUserPreferences(nextUser);
+  }
 
   const derived = useMemo(() => {
     if (!state) {
@@ -112,6 +233,8 @@ export function ClientApp() {
       return simplifyDebts(groupBalances, groupMembers).map((settlement) => ({ ...settlement, groupId: group.id, title: `${settlement.title} in ${group.name}` }));
     });
 
+    const groupOrder = new Map(state.groups.map((group, index) => [group.id, index]));
+    const favoriteGroupSet = new Set(state.user.favoriteGroupIds);
     const groupSummaries: GroupSummary[] = state.groups.map((group) => {
       const groupMembers = state.members.filter((member) => group.memberIds.includes(member.id));
       const groupExpenses = state.expenses.filter((expense) => expense.groupId === group.id);
@@ -123,7 +246,7 @@ export function ClientApp() {
         expenseCount: groupExpenses.length,
         lastActivityLabel: new Date(group.lastActivityAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }),
       };
-    });
+    }).sort((left, right) => (Number(favoriteGroupSet.has(right.group.id)) - Number(favoriteGroupSet.has(left.group.id))) || ((groupOrder.get(left.group.id) ?? 0) - (groupOrder.get(right.group.id) ?? 0)));
 
     const currentGroup = state.groups.find((group) => group.id === selectedGroupId) ?? null;
     const currentGroupMembers = currentGroup ? state.members.filter((member) => currentGroup.memberIds.includes(member.id)) : [];
@@ -140,7 +263,9 @@ export function ClientApp() {
       hasPerson: state.groups.some((group) => group.memberIds.length > 1),
       hasExpense: state.expenses.length > 0,
     };
-    const invitePrompt = currentGroupMembers.find((member) => member.kind === "person" && member.email && !state.invites.some((invite) => invite.groupId === currentGroup?.id && invite.email.toLowerCase() === member.email.toLowerCase() && !invite.acceptedAt));
+    const invitePrompt = state.user.friendDiscoveryEnabled
+      ? currentGroupMembers.find((member) => member.kind === "person" && member.email && !state.invites.some((invite) => invite.groupId === currentGroup?.id && invite.email.toLowerCase() === member.email.toLowerCase() && !invite.acceptedAt))
+      : null;
 
     return {
       relationships,
@@ -174,10 +299,10 @@ export function ClientApp() {
 
     void (async () => {
       const result = await acceptInvite(incomingInviteId);
-      setToast(result.error ?? `Joined ${invite.groupName ?? "group"}.`);
+      showToast(result.error ?? `Joined ${invite.groupName ?? "group"}.`);
       if (!result.error) {
         setSelectedGroupId(invite.groupId);
-        setActiveTab("groups");
+        navigateToTab("groups");
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.delete("invite");
         window.history.replaceState({}, "", nextUrl.toString());
@@ -188,15 +313,43 @@ export function ClientApp() {
 
   function handleOpenExpense() {
     if (!state?.groups.length) {
-      setActiveTab("groups");
-      setToast("Create a group first.");
+      navigateToTab("groups");
+      showToast("Create a group first.");
       return;
     }
     setExpenseSheetOpen(true);
   }
 
+  function persistReadNotifications(nextIds: string[]) {
+    if (!profile) {
+      return;
+    }
+
+    setReadNotificationIds(nextIds);
+    try {
+      window.localStorage.setItem(getNotificationsReadKey(profile.id), JSON.stringify(nextIds));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function markNotificationRead(notificationId: string) {
+    if (readNotificationIds.includes(notificationId)) {
+      return;
+    }
+    persistReadNotifications([...readNotificationIds, notificationId]);
+  }
+
+  function markAllNotificationsRead() {
+    if (!derived) {
+      return;
+    }
+    const nextIds = Array.from(new Set([...readNotificationIds, ...derived.activity.slice(0, 12).map((item) => item.id)]));
+    persistReadNotifications(nextIds);
+  }
+
   if (booting || authLoading || (authUser && (profileLoading || workspaceLoading))) {
-    return <div className="mx-auto max-w-6xl px-4 py-8"><LoadingSkeleton /></div>;
+    return <SplashScreen />;
   }
 
   if (!authUser || !profile || !state || !derived) {
@@ -215,13 +368,13 @@ export function ClientApp() {
           if (ensure.error) {
             return ensure.error;
           }
-          setToast("Account ready.");
+          showToast("Account ready.");
           return null;
         }}
         onReset={async ({ email }) => {
           const result = await resetPassword(email);
           if (!result.error) {
-            setToast("Reset email sent.");
+            showToast("Reset email sent.");
           }
           return result.error;
         }}
@@ -252,6 +405,32 @@ export function ClientApp() {
     } : null,
   ].filter((item): item is NonNullable<typeof item> => Boolean(item)).filter((item) => !dismissedReminderIds.includes(item.id));
 
+  const notifications: NotificationItem[] = derived.activity.slice(0, 12).map((item) => ({
+    id: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    timestamp: item.timestamp,
+    amountImpact: item.amountImpact,
+    type: item.type,
+    unread: !readNotificationIds.includes(item.id),
+    onSelect: () => {
+      markNotificationRead(item.id);
+      navigateToTab(item.type === "invite" ? "people" : item.type === "settlement" ? "groups" : "activity");
+      if (item.type === "settlement") {
+        setSettlementsOpen(true);
+      }
+    },
+  }));
+
+  async function handleUndoToast() {
+    if (!toast?.onAction) {
+      return;
+    }
+    const action = toast.onAction;
+    setToast(null);
+    await action();
+  }
+
   return (
     <>
       <AppShell
@@ -259,15 +438,20 @@ export function ClientApp() {
         user={state.user}
         groups={state.groups}
         selectedGroupId={selectedGroupId}
+        notifications={notifications}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={navigateToTab}
         onOpenExpense={handleOpenExpense}
-        onOpenSettings={() => setActiveTab("settings")}
+        onOpenSettings={() => navigateToTab("settings")}
         onSelectGroup={setSelectedGroupId}
+        onOpenNotifications={() => undefined}
+        onMarkAllNotificationsRead={markAllNotificationsRead}
       >
         <AnimatePresence mode="wait">
-          <motion.div key={activeTab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.18 }}>
-            {activeTab === "home" ? (
+          <motion.div key={`${activeTab}-${tabLoading ? "loading" : "ready"}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.18 }}>
+            {tabLoading ? <LoadingSkeleton /> : null}
+
+            {!tabLoading && activeTab === "home" ? (
               <DashboardScreen
                 balance={derived.balance}
                 currency={state.user.currency}
@@ -279,19 +463,21 @@ export function ClientApp() {
                 reminders={reminders}
                 onOpenExpense={handleOpenExpense}
                 onOpenSettlements={() => setSettlementsOpen(true)}
-                onOpenGroup={(groupId) => { setSelectedGroupId(groupId); setActiveTab("groups"); }}
-                onOpenActivity={() => setActiveTab("activity")}
-                onOpenGroups={() => setActiveTab("groups")}
-                onOpenPeople={() => setActiveTab("people")}
+                onOpenGroup={(groupId) => { setSelectedGroupId(groupId); navigateToTab("groups"); }}
+                onOpenActivity={() => navigateToTab("activity")}
+                onOpenGroups={() => navigateToTab("groups")}
+                onOpenPeople={() => navigateToTab("people")}
               />
             ) : null}
 
-            {activeTab === "activity" ? <ActivityScreen groupedActivity={derived.groupedActivity} currency={state.user.currency} /> : null}
+            {!tabLoading && activeTab === "activity" ? <ActivityScreen userId={state.user.id} groupedActivity={derived.groupedActivity} currency={state.user.currency} /> : null}
 
-            {activeTab === "groups" ? (
+            {!tabLoading && activeTab === "groups" ? (
               <GroupsScreen
+                userId={state.user.id}
                 currency={state.user.currency}
                 groups={derived.groupSummaries}
+                favoriteGroupIds={state.user.favoriteGroupIds}
                 selectedGroupId={selectedGroupId}
                 members={state.members}
                 groupRelationships={derived.groupRelationships}
@@ -299,31 +485,61 @@ export function ClientApp() {
                 groupSettlements={derived.groupSettlementSuggestions as Array<Settlement & { title?: string }>}
                 invitePrompt={derived.invitePrompt}
                 onSelectGroup={setSelectedGroupId}
+                onToggleFavorite={toggleFavoriteGroup}
                 onCreateGroup={async (payload) => {
                   const result = await createGroup(payload);
-                  setToast(result.error ?? `${payload.name} created.`);
+                  showToast(result.error ?? `${payload.name} created.`);
                   if (!result.error && result.groupId) {
                     setSelectedGroupId(result.groupId);
                   }
+                  return result;
                 }}
-                onOpenPeople={() => setActiveTab("people")}
+                onOpenPeople={() => navigateToTab("people")}
                 onOpenExpense={handleOpenExpense}
                 onSettle={async (settlement) => {
+                  const snapshot = cloneAppState(state);
                   const result = await completeSettlement(settlement);
-                  setToast(result.error ?? `${formatCurrency(settlement.amount, state.user.currency)} settled.`);
+                  showToast(result.error ?? `${formatCurrency(settlement.amount, state.user.currency)} settled.`, result.error ? undefined : {
+                    label: "Undo",
+                    onClick: async () => {
+                      const undoResult = await undoCompleteSettlement(snapshot, settlement);
+                      showToast(undoResult.error ?? "Settlement restored.");
+                    },
+                  });
+                }}
+                onLeaveGroup={async (groupId) => {
+                  const snapshot = cloneAppState(state);
+                  const group = derived.currentGroup;
+                  const result = await leaveGroup(groupId);
+                  showToast(result.error ?? `You left ${group?.name ?? "the group"}.`, result.error ? undefined : {
+                    label: "Undo",
+                    onClick: async () => {
+                      const undoResult = await undoLeaveGroup(snapshot, groupId);
+                      if (!undoResult.error) {
+                        setSelectedGroupId(groupId);
+                        navigateToTab("groups");
+                      }
+                      showToast(undoResult.error ?? `Back in ${group?.name ?? "the group"}.`);
+                    },
+                  });
+                  if (!result.error) {
+                    setSelectedGroupId("");
+                  }
+                  return result;
                 }}
                 onSendInvitePrompt={async (email) => {
                   if (!derived.currentGroup) {
                     return;
                   }
                   const result = await createInvite({ groupId: derived.currentGroup.id, email, message: `Join ${derived.currentGroup.name} on FairShare.` });
-                  setToast(result.error ?? `Invite sent to ${email}.`);
+                  showToast(result.error ?? `Invite sent to ${email}.`);
                 }}
               />
             ) : null}
 
-            {activeTab === "people" ? (
+            {!tabLoading && activeTab === "people" ? (
               <PeopleScreen
+                userId={state.user.id}
                 currency={state.user.currency}
                 currentUserEmail={state.user.email}
                 currentGroupId={derived.currentGroup?.id ?? null}
@@ -331,49 +547,69 @@ export function ClientApp() {
                 relationships={derived.groupRelationships}
                 invites={state.invites}
                 personalPeople={state.personalPeople}
+                favoritePersonIds={state.user.favoritePersonIds}
                 personalDebts={state.personalDebts}
                 onCreateInvite={async (invite) => {
                   const result = await createInvite(invite);
-                  setToast(result.error ?? `Invite sent to ${invite.email}.`);
+                  showToast(result.error ?? `Invite sent to ${invite.email}.`);
                 }}
                 onAcceptInvite={async (inviteId) => {
                   const result = await acceptInvite(inviteId);
-                  setToast(result.error ?? "Invite accepted.");
+                  showToast(result.error ?? "Invite accepted.");
                 }}
-                onOpenGroups={() => setActiveTab("groups")}
+                onOpenGroups={() => navigateToTab("groups")}
+                onToggleFavorite={toggleFavoritePerson}
                 onCreatePersonalPerson={async (payload) => {
                   const result = await createPersonalPerson(payload);
-                  setToast(result.error ?? `${payload.name} saved.`);
+                  showToast(result.error ?? `${payload.name} saved.`);
                 }}
                 onUpdatePersonalPerson={async (personId, payload) => {
                   const result = await updatePersonalPerson(personId, payload);
-                  setToast(result.error ?? "Person updated.");
+                  showToast(result.error ?? "Person updated.");
                 }}
                 onDeletePersonalPerson={async (personId) => {
+                  const snapshot = cloneAppState(state);
                   const person = state.personalPeople.find((entry) => entry.id === personId);
                   const result = await deletePersonalPerson(personId);
-                  setToast(result.error ?? `${person?.name ?? "Person"} removed.`);
+                  showToast(result.error ?? `${person?.name ?? "Person"} removed.`, result.error ? undefined : {
+                    label: "Undo",
+                    onClick: async () => {
+                      const undoResult = await undoDeletePersonalPerson(snapshot, personId);
+                      showToast(undoResult.error ?? `${person?.name ?? "Person"} restored.`);
+                    },
+                  });
                 }}
                 onCreatePersonalDebt={async (debt) => {
                   const result = await createPersonalDebt(debt);
-                  setToast(result.error ?? "Reminder saved.");
+                  showToast(result.error ?? "Reminder saved.");
                 }}
                 onSettlePersonalDebt={async (debtId) => {
                   const result = await settlePersonalDebt(debtId);
-                  setToast(result.error ?? "Marked settled.");
+                  showToast(result.error ?? "Marked settled.");
                 }}
               />
             ) : null}
 
-            {activeTab === "settings" ? (
+            {!tabLoading && activeTab === "settings" ? (
               <SettingsScreen
                 user={state.user}
+                canInstall={installPrompt.canInstall}
+                installLabel={installPrompt.installLabel}
+                isInstalled={installPrompt.isInstalled}
+                onInstallApp={async () => {
+                  const result = await installPrompt.promptInstall();
+                  showToast(result.error ?? (result.installed ? "FairShare is ready to use from your home screen." : ""));
+                }}
                 onUpdateUser={(nextUser) => { setLocalUser(nextUser); }}
                 onLogout={async () => {
                   const result = await signOut();
-                  setToast(result.error ?? "Logged out.");
+                  showToast(result.error ?? "Logged out.");
                 }}
-                onToast={setToast}
+                onLogoutAll={async () => {
+                  const result = await signOut("global");
+                  showToast(result.error ?? "Logged out on all devices.");
+                }}
+                onToast={(message) => showToast(message)}
               />
             ) : null}
           </motion.div>
@@ -387,10 +623,11 @@ export function ClientApp() {
         groups={state.groups}
         currency={state.user.currency}
         currentUserId={state.user.id}
+        currentUserFlag={state.user.flag}
         currentGroupId={selectedGroupId}
         onAddExpense={async (expense) => {
           const result = await createExpense(expense);
-          setToast(result.error ?? `You added ${expense.description}.`);
+          showToast(result.error ?? `You added ${expense.description}.`);
           if (!result.error) {
             setExpenseSheetOpen(false);
           }
@@ -412,11 +649,18 @@ export function ClientApp() {
                 const suggestion = derived.allSettlementSuggestions.find((settlement) => settlement.id === settlementId);
                 const target = existing ?? suggestion;
                 if (!target) {
-                  setToast("Settlement not found.");
+                  showToast("Settlement not found.");
                   return;
                 }
+                const snapshot = cloneAppState(state);
                 const result = await completeSettlement(target);
-                setToast(result.error ?? "Settlement updated.");
+                showToast(result.error ?? "Settlement updated.", result.error ? undefined : {
+                  label: "Undo",
+                  onClick: async () => {
+                    const undoResult = await undoCompleteSettlement(snapshot, target);
+                    showToast(undoResult.error ?? "Settlement restored.");
+                  },
+                });
               }}
             />
           </div>
@@ -425,11 +669,33 @@ export function ClientApp() {
 
       <AnimatePresence>
         {toast ? (
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} className="fixed inset-x-0 bottom-28 z-40 mx-auto w-fit rounded-full bg-[color:var(--foreground)] px-4 py-2 text-sm font-medium text-white shadow-xl xl:bottom-8">
-            {toast}
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} className="fixed inset-x-0 bottom-28 z-40 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full bg-[color:var(--foreground)] px-4 py-2 text-sm font-medium text-white shadow-xl xl:bottom-8">
+            <span className="truncate">{toast.message}</span>
+            {toast.actionLabel && toast.onAction ? <Button size="sm" variant="secondary" className="h-8 px-3 text-xs" onClick={() => void handleUndoToast()}>{toast.actionLabel}</Button> : null}
           </motion.div>
         ) : null}
       </AnimatePresence>
     </>
   );
 }
+
+function getNotificationsReadKey(userId: string) {
+  return `fairshare.notifications.read:${userId}`;
+}
+
+function cloneAppState(state: AppState) {
+  return typeof structuredClone === "function" ? structuredClone(state) : JSON.parse(JSON.stringify(state)) as AppState;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

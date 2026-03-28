@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
   --background: #fffafc;
@@ -77,6 +77,14 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+button:not(:disabled) {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
 }
 
 a {

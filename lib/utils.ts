@@ -21,6 +21,23 @@ export const countryOptions: Array<{ code: CountryCode; label: string }> = [
   { code: "GLOBAL", label: "No country" },
 ];
 
+export const timeZoneOptions: Array<{ value: string; label: string }> = [
+  { value: "Asia/Dhaka", label: "(GMT+06:00) Dhaka" },
+  { value: "Asia/Kolkata", label: "(GMT+05:30) Kolkata" },
+  { value: "Asia/Singapore", label: "(GMT+08:00) Singapore" },
+  { value: "Australia/Sydney", label: "(GMT+10:00) Sydney" },
+  { value: "Europe/London", label: "(GMT+00:00) London" },
+  { value: "Europe/Berlin", label: "(GMT+01:00) Berlin" },
+  { value: "America/New_York", label: "(GMT-05:00) New York" },
+  { value: "America/Los_Angeles", label: "(GMT-08:00) Los Angeles" },
+];
+
+export const languageOptions: Array<{ value: string; label: string }> = [
+  { value: "en", label: "English" },
+  { value: "bn", label: "Bangla" },
+  { value: "hi", label: "Hindi" },
+];
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -78,3 +95,10 @@ export function getInitials(name: string) {
     .toUpperCase() || "FS";
 }
 
+export function getDefaultTimeZone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+  } catch {
+    return "Asia/Dhaka";
+  }
+}

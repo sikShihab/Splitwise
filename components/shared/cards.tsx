@@ -1,6 +1,6 @@
 ﻿import { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, HandCoins, Mail, Plus, ReceiptText, Users2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, HandCoins, Mail, Plus, ReceiptText, Star, Users2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -72,24 +72,51 @@ export function ActivityCard({ item, currency }: { item: ActivityItem; currency:
   );
 }
 
-export function GroupCard({ summary, currency, onOpen }: { summary: GroupSummary; currency: CurrencyCode; onOpen: () => void }) {
+export function GroupCard({
+  summary,
+  currency,
+  onOpen,
+  favorite = false,
+  onToggleFavorite,
+}: {
+  summary: GroupSummary;
+  currency: CurrencyCode;
+  onOpen: () => void;
+  favorite?: boolean;
+  onToggleFavorite?: () => void;
+}) {
   const expenseLabel = summary.expenseCount === 1 ? "1 expense" : `${summary.expenseCount} expenses`;
 
   return (
-    <button type="button" onClick={onOpen} className="w-full text-left">
-      <Card className="border border-[color:var(--border)] bg-[color:var(--card)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(28,25,43,0.08)]">
-        <CardContent className="flex items-center justify-between gap-4 p-5">
-          <div className="flex items-center gap-4">
+    <Card className="border border-[color:var(--border)] bg-[color:var(--card)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(28,25,43,0.08)]">
+      <CardContent className="flex items-center gap-3 p-5">
+        <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-center justify-between gap-4 text-left">
+          <div className="flex min-w-0 items-center gap-4">
             <div className="grid h-14 w-14 place-items-center rounded-[24px] bg-[image:var(--hero-gradient)] text-2xl shadow-sm">{summary.group.emoji}</div>
-            <div>
-              <p className="font-medium text-[color:var(--foreground)]">{summary.group.name}</p>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="truncate font-medium text-[color:var(--foreground)]">{summary.group.name}</p>
+                {favorite ? <span className="inline-flex h-6 items-center rounded-full bg-amber-400/12 px-2 text-[11px] font-semibold text-amber-300">Pinned</span> : null}
+              </div>
               <p className="text-sm text-[color:var(--muted-foreground)]">{expenseLabel}</p>
             </div>
           </div>
           <AmountBadge amount={summary.userBalance} currency={currency} />
-        </CardContent>
-      </Card>
-    </button>
+        </button>
+        {onToggleFavorite ? (
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            className={cn("shrink-0 rounded-full", favorite ? "text-amber-300 hover:text-amber-200" : "text-[color:var(--muted-foreground)]")}
+            aria-label={favorite ? `Unpin ${summary.group.name}` : `Pin ${summary.group.name}`}
+            onClick={onToggleFavorite}
+          >
+            <Star className={cn("h-4 w-4", favorite ? "fill-current" : "")} />
+          </Button>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -103,7 +130,7 @@ export function MemberCard({ relationship, currency, action }: { relationship: M
   return (
     <Card>
       <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <PersonAvatar name={relationship.member.name} avatarUrl={relationship.member.avatarUrl} flag={relationship.member.flag} />
           <div>
             <div className="flex items-center gap-2">
@@ -113,7 +140,7 @@ export function MemberCard({ relationship, currency, action }: { relationship: M
             <p className="text-sm text-[color:var(--muted-foreground)]">{subtitle}</p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <AmountBadge amount={relationship.netBalance} currency={currency} />
           {action}
         </div>
@@ -123,20 +150,29 @@ export function MemberCard({ relationship, currency, action }: { relationship: M
 }
 
 export function SettlementCard({ settlement, members, currency, onMarkSettled }: { settlement: Settlement & { title?: string }; members: Record<string, string>; currency: CurrencyCode; onMarkSettled?: () => void }) {
+  const payer = members[settlement.fromMemberId] ?? "Someone";
   const receiver = members[settlement.toMemberId] ?? "someone";
+  const title = settlement.title ?? `${payer} needs to pay ${receiver}`;
+
   return (
     <Card>
       <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2">
-            <HandCoins className="h-4 w-4 text-[color:var(--primary)]" />
-            <p className="font-medium text-[color:var(--foreground)]">{settlement.title ?? `${members[settlement.fromMemberId]} pays ${receiver}`}</p>
+            <HandCoins className="h-4 w-4 shrink-0 text-[color:var(--primary)]" />
+            <p className="line-clamp-2 text-sm font-medium text-[color:var(--foreground)] sm:text-base">{title}</p>
           </div>
-          <p className="text-sm text-[color:var(--muted-foreground)]">{settlement.status === "completed" ? "Done" : "Pending"}</p>
+          <p className="text-sm text-[color:var(--muted-foreground)]">{settlement.status === "completed" ? "Done" : `Pending payment to ${receiver}`}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
           <AmountBadge amount={-settlement.amount} currency={currency} />
-          {onMarkSettled ? <Button size="sm" onClick={onMarkSettled}><HandCoins className="mr-2 h-4 w-4" />{`Settle with ${receiver}`}</Button> : null}
+          {onMarkSettled ? (
+            <Button size="sm" className="h-11 min-w-[8.25rem] rounded-full px-4 sm:min-w-[10.5rem]" onClick={onMarkSettled}>
+              <HandCoins className="mr-2 h-4 w-4 shrink-0" />
+              <span className="sm:hidden">Settle</span>
+              <span className="hidden sm:inline">{`Settle with ${receiver}`}</span>
+            </Button>
+          ) : null}
         </div>
       </CardContent>
     </Card>
@@ -194,3 +230,6 @@ function AmountBadge({ amount, currency }: { amount: number; currency: CurrencyC
     </div>
   );
 }
+
+
+

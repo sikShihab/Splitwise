@@ -15,6 +15,12 @@ export interface User {
   currency: CurrencyCode;
   themePreference: ThemePreference;
   notificationsEnabled: boolean;
+  phoneNumber: string;
+  timeZone: string;
+  language: string;
+  friendDiscoveryEnabled: boolean;
+  favoriteGroupIds: string[];
+  favoritePersonIds: string[];
 }
 
 export interface Member {

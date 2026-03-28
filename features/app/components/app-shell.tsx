@@ -3,6 +3,7 @@
 import { Home, Activity, Layers3, UsersRound, Settings2 } from "lucide-react";
 import { AppHeader, BottomNav, FloatingAddButton } from "@/components/shared/navigation";
 import { FairShareLogo } from "@/components/shared/fairshare-logo";
+import { NotificationItem } from "@/components/shared/notification-center";
 import { cn } from "@/lib/utils";
 import { Group, NavTab, User } from "@/types/domain";
 
@@ -20,11 +21,14 @@ export function AppShell({
   user,
   groups,
   selectedGroupId,
+  notifications,
   activeTab,
   onTabChange,
   onOpenExpense,
   onOpenSettings,
   onSelectGroup,
+  onOpenNotifications,
+  onMarkAllNotificationsRead,
   children,
 }: {
   title: string;
@@ -32,11 +36,14 @@ export function AppShell({
   user: User;
   groups: Group[];
   selectedGroupId: string;
+  notifications: NotificationItem[];
   activeTab: NavTab;
   onTabChange: (tab: NavTab) => void;
   onOpenExpense: () => void;
   onOpenSettings: () => void;
   onSelectGroup: (groupId: string) => void;
+  onOpenNotifications: () => void;
+  onMarkAllNotificationsRead: () => void;
   children: React.ReactNode;
 }) {
   return (
@@ -72,10 +79,16 @@ export function AppShell({
             userName={user.name}
             avatarUrl={user.avatarUrl}
             flag={user.flag}
+            currency={user.currency}
             groups={groups}
             selectedGroupId={selectedGroupId}
+            notifications={notifications}
+            notificationsEnabled={user.notificationsEnabled}
+            showGroupSelector={activeTab === "groups"}
             onSelectGroup={onSelectGroup}
             onOpenSettings={onOpenSettings}
+            onOpenNotifications={onOpenNotifications}
+            onMarkAllNotificationsRead={onMarkAllNotificationsRead}
           />
           {children}
         </main>
@@ -86,3 +99,4 @@ export function AppShell({
     </div>
   );
 }
+

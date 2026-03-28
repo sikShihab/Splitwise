@@ -5,7 +5,8 @@ import { User as AuthUser } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase/client";
 import { isMissingSupabaseTableError } from "@/lib/supabase/errors";
 import { AppState, CountryCode, Expense, Group, Invite, Member, PersonalDebt, PersonalDebtDirection, PersonalPerson, Settlement, SplitMethod, User } from "@/types/domain";
-import { getInitials, roundCurrency } from "@/lib/utils";
+import { formatCurrency, getInitials, roundCurrency } from "@/lib/utils";
+import { calculateBalances } from "@/lib/expense-logic";
 
 type GroupRow = {
   id: string;
@@ -628,6 +629,60 @@ export function useWorkspace(profile: User | null, authUser: AuthUser | null) {
     return { error: null };
   }
 
+  async function leaveGroup(groupId: string) {
+    if (!profile || !state) {
+      return { error: "You need to be signed in." };
+    }
+
+    const group = state.groups.find((entry) => entry.id === groupId);
+    if (!group || !group.memberIds.includes(profile.id)) {
+      return { error: "Group not found." };
+    }
+
+    const otherAccountMembers = state.members.filter((member) => group.memberIds.includes(member.id) && member.kind === "account" && member.id !== profile.id);
+    if (!otherAccountMembers.length) {
+      return { error: "Invite another real member before you leave this group." };
+    }
+
+    const groupMembers = state.members.filter((member) => group.memberIds.includes(member.id));
+    const groupExpenses = state.expenses.filter((expense) => expense.groupId === groupId);
+    const groupSettlements = state.settlements.filter((settlement) => settlement.groupId === groupId && settlement.status === "completed");
+    const { balances } = calculateBalances(groupExpenses, groupSettlements, groupMembers, profile.currency);
+    const netBalance = balances[profile.id] ?? 0;
+
+    if (Math.abs(netBalance) > 0.009) {
+      return {
+        error: netBalance > 0
+          ? `You are still owed ${formatCurrency(netBalance, profile.currency)} in this group.`
+          : `You still owe ${formatCurrency(Math.abs(netBalance), profile.currency)} in this group.`,
+      };
+    }
+
+    setState((current) => current ? {
+      ...current,
+      groups: current.groups.filter((entry) => entry.id !== groupId),
+      expenses: current.expenses.filter((expense) => expense.groupId !== groupId),
+      settlements: current.settlements.filter((settlement) => settlement.groupId !== groupId),
+      invites: current.invites.filter((invite) => invite.groupId !== groupId),
+      personalPeople: current.personalPeople.map((person) => ({
+        ...person,
+        groupIds: person.groupIds.filter((entry) => entry !== groupId),
+      })),
+    } : current);
+
+    if (!supabase || !isSupabaseConfigured) {
+      return { error: null };
+    }
+
+    const { error: membershipError } = await supabase.from("group_members").delete().eq("group_id", groupId).eq("user_id", profile.id);
+    if (membershipError && !isMissingSupabaseTableError(membershipError.message)) {
+      await loadWorkspace({ foreground: false });
+      return { error: membershipError.message };
+    }
+
+    return { error: null };
+  }
+
   async function completeSettlement(settlement: Settlement) {
     if (!state) {
       return { error: "You need to be signed in." };
@@ -843,6 +898,90 @@ export function useWorkspace(profile: User | null, authUser: AuthUser | null) {
     return { error: null };
   }
 
+  async function undoLeaveGroup(snapshot: AppState, groupId: string) {
+    if (!profile) {
+      return { error: "You need to be signed in." };
+    }
+
+    setState(snapshot);
+
+    if (!supabase || !isSupabaseConfigured) {
+      return { error: null };
+    }
+
+    const { error: membershipError } = await supabase.from("group_members").insert({
+      id: crypto.randomUUID(),
+      group_id: groupId,
+      user_id: profile.id,
+    });
+
+    if (membershipError && !isMissingSupabaseTableError(membershipError.message) && !isDuplicateSupabaseError(membershipError.message)) {
+      await loadWorkspace({ foreground: false });
+      return { error: membershipError.message };
+    }
+
+    await loadWorkspace({ foreground: false });
+    return { error: null };
+  }
+
+  async function undoCompleteSettlement(snapshot: AppState, settlement: Settlement) {
+    setState(snapshot);
+
+    const memberMap = new Map(snapshot.members.map((member) => [member.id, member]));
+    const usesManualMembers = [settlement.fromMemberId, settlement.toMemberId].some((memberId) => memberMap.get(memberId)?.kind === "person");
+    if (!supabase || !isSupabaseConfigured || usesManualMembers) {
+      return { error: null };
+    }
+
+    const existing = snapshot.settlements.find((entry) => entry.id === settlement.id);
+    if (existing) {
+      const { error: updateError } = await supabase.from("settlements").update({ status: existing.status }).eq("id", settlement.id);
+      if (updateError && !isMissingSupabaseTableError(updateError.message)) {
+        await loadWorkspace({ foreground: false });
+        return { error: updateError.message };
+      }
+      return { error: null };
+    }
+
+    const { error: deleteError } = await supabase.from("settlements").delete().eq("id", settlement.id);
+    if (deleteError && !isMissingSupabaseTableError(deleteError.message)) {
+      await loadWorkspace({ foreground: false });
+      return { error: deleteError.message };
+    }
+
+    return { error: null };
+  }
+
+  async function undoDeletePersonalPerson(snapshot: AppState, personId: string) {
+    if (!profile) {
+      return { error: "You need to be signed in." };
+    }
+
+    setState(snapshot);
+
+    const person = snapshot.personalPeople.find((entry) => entry.id === personId);
+    if (!person || !supabase || !isSupabaseConfigured) {
+      return { error: null };
+    }
+
+    const { error: upsertError } = await supabase.from("saved_people").upsert({
+      id: person.id,
+      owner_id: profile.id,
+      name: person.name,
+      email: person.email ?? null,
+      country_code: person.flag,
+      group_ids: person.groupIds,
+      created_at: person.createdAt,
+    });
+
+    if (upsertError && !isMissingSupabaseTableError(upsertError.message)) {
+      await loadWorkspace({ foreground: false });
+      return { error: upsertError.message };
+    }
+
+    return { error: null };
+  }
+
   async function createPersonalDebt(payload: { personId?: string; personName?: string; amount: number; direction: PersonalDebtDirection; note?: string }) {
     if (!profile || !state) {
       return { error: "You need to be signed in." };
@@ -922,14 +1061,18 @@ export function useWorkspace(profile: User | null, authUser: AuthUser | null) {
     createExpense,
     createInvite,
     acceptInvite,
+    leaveGroup,
+    undoLeaveGroup,
     completeSettlement,
+    undoCompleteSettlement,
     createPersonalPerson,
     updatePersonalPerson,
     deletePersonalPerson,
+    undoDeletePersonalPerson,
     createPersonalDebt,
     settlePersonalDebt,
     setLocalUser,
-  }), [acceptInvite, completeSettlement, createExpense, createGroup, createInvite, createPersonalDebt, createPersonalPerson, deletePersonalPerson, error, loadWorkspace, loading, settlePersonalDebt, state, updatePersonalPerson]);
+  }), [acceptInvite, completeSettlement, createExpense, createGroup, createInvite, createPersonalDebt, createPersonalPerson, deletePersonalPerson, error, leaveGroup, loadWorkspace, loading, settlePersonalDebt, state, undoCompleteSettlement, undoDeletePersonalPerson, undoLeaveGroup, updatePersonalPerson]);
 }
 
 function createEmptyWorkspace(profile: User, personalData: PersonalDataSnapshot, localWorkspace: LocalWorkspaceSnapshot): AppState {
@@ -1125,4 +1268,15 @@ function dedupeInvites(invites: GroupInviteRow[]) {
 function normalizeEmail(value?: string | null) {
   return value?.trim().toLowerCase() ?? "";
 }
+
+function isDuplicateSupabaseError(message: string) {
+  const normalized = message.toLowerCase();
+  return normalized.includes("duplicate") || normalized.includes("already exists") || normalized.includes("unique");
+}
+
+
+
+
+
+
 
